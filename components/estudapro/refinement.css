@@ -1,0 +1,120 @@
+/* Shared visual refinement. PDF text, annotation coordinates and canvas are untouched. */
+@font-face{font-family:EstudaInter;src:url('/fonts/inter-latin.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:EstudaSora;src:url('/fonts/sora-latin.woff2') format('woff2');font-style:normal;font-weight:100 800;font-display:swap}
+body{font-family:EstudaInter,Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.app-shell{--surface-radius:16px;background:var(--background)}
+.app-shell :is(.page-title h1,.page-intro h1,.panel-heading h2,.today-heading h2,.brand,.modal-head h2){font-family:EstudaSora,EstudaInter,sans-serif;font-weight:650;letter-spacing:-.035em}
+.app-shell :is(.page-title,.page-intro) h1{font-size:clamp(25px,2.4vw,32px);line-height:1.25}
+.app-shell :is(.page-title,.page-intro) p{font-size:14px;line-height:1.6;margin-top:8px}
+.app-shell .main-content{padding:22px 28px;max-width:1560px}
+.app-shell .sidebar{border-radius:18px;padding:20px 12px 14px;box-shadow:0 3px 12px #18375806}
+.app-shell .brand{font-size:23px;gap:8px}
+.app-shell .brand small{letter-spacing:.65px;font-size:7px}
+.app-shell .brand-icon{background:var(--accent);color:var(--primary);box-shadow:none;border:1px solid var(--border);border-radius:10px}
+.app-shell .nav-item{border-radius:10px;font-size:13px;padding:9px 11px;min-height:42px}
+.app-shell .nav-item.active[data-function]{background:var(--accent);color:var(--primary);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--primary) 15%,transparent)}
+.app-shell .workspace-label.section{font-size:10px;margin-top:14px}
+.app-shell .topbar{border-radius:14px;margin-inline:16px;box-shadow:0 2px 8px #18375806}
+.app-shell .global-search{border-radius:10px}
+.app-shell .global-filters{margin-bottom:22px;flex-wrap:wrap;gap:10px}
+.app-shell .filter-selects{gap:8px}
+.app-shell .filter-selects select{font-size:12px;border-radius:9px;min-width:0;max-width:190px}
+.app-shell :is(.panel,.stat,.exam-card,.subject-card,.pdf-document-card){border-radius:16px;background:var(--card);box-shadow:0 2px 8px #18375805}
+.app-shell .panel-heading h2{font-size:16px}
+.app-shell .panel-heading p{font-size:13px}
+.app-shell [data-slot=button]{border-radius:10px;font-size:13px;font-weight:600;box-shadow:none}
+.app-shell .icon-button{border-radius:10px}
+.app-shell .stats-grid{gap:14px;margin-block:20px}
+.app-shell .stat{padding:18px}
+.app-shell .stat-icon{width:36px;height:36px;border-radius:10px}
+.app-shell .stat>strong{font-size:30px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.app-shell .stat-top{font-size:13px}
+.app-shell .stat-detail{font-size:12px}
+.app-shell .today-study{margin:22px 0}
+.app-shell .today-heading h2{font-size:20px}
+.app-shell .today-heading .eyebrow{display:none}
+.app-shell .today-grid{grid-template-columns:1fr 1fr;gap:14px}
+.app-shell .today-grid article{padding:20px;border-radius:14px;gap:0}
+.app-shell .today-grid h3{font-size:18px;margin:10px 0 6px;line-height:1.4}
+.app-shell .today-grid p{font-size:13px;margin-bottom:16px}
+.app-shell .today-grid .today-primary{background:var(--card);border-color:var(--border)}
+.app-shell .today-grid .today-reading{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;background:var(--accent);border-color:color-mix(in srgb,var(--primary) 22%,var(--border))}
+.app-shell .today-reading .today-kicker{grid-column:1;color:var(--primary)}
+.app-shell .today-reading h3{grid-column:1;font-size:22px}
+.app-shell .today-reading p{grid-column:1;margin-bottom:0;max-width:700px}
+.app-shell .today-reading [data-slot=button]{grid-column:2;grid-row:1/4;align-self:center;margin:0;background:var(--primary);color:var(--primary-foreground)}
+.app-shell .today-reading [data-slot=button]:hover{filter:brightness(.95)}
+.app-shell .pdf-library-grid{display:flex;flex-direction:column;gap:12px}
+.app-shell .pdf-document-card{display:grid;grid-template-columns:170px minmax(0,1fr) auto;column-gap:20px;row-gap:8px;padding:20px;align-items:center;margin:0}
+.app-shell .pdf-card-top{grid-column:1;grid-row:1/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin:0}
+.app-shell .pdf-document-card h2{grid-column:2;grid-row:1;font-size:18px;line-height:1.4;margin:0;overflow-wrap:anywhere}
+.app-shell .pdf-card-subject{grid-column:2;grid-row:2;margin:0;font-size:13px;display:flex;align-items:center;gap:7px}
+.material-subject-dot{display:inline-block;width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.app-shell .pdf-position{grid-column:2;grid-row:3;margin:0;max-width:420px}
+.app-shell .pdf-position>span{font-size:12px}
+.app-shell .pdf-card-actions{grid-column:3;grid-row:1/4;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px;margin:0;padding:0;border:0;max-width:280px}
+.app-shell .pdf-card-actions [data-slot=button]{width:100%;background:var(--accent);color:var(--primary);border:1px solid var(--border)}
+.app-shell .pdf-file-icon{width:48px;height:58px;border-radius:10px;background:var(--accent);color:var(--primary)}
+.app-shell .pdf-resume{padding:20px;border-radius:14px}
+.app-shell .pdf-resume h2{font-size:20px}
+.app-shell .pdf-library-toolbar{margin-block:16px;gap:16px}
+.app-shell .pdf-library-toolbar p{font-size:12px;max-width:380px}
+.app-shell .plan-days{display:flex;flex-direction:column;gap:20px}
+.app-shell .plan-day{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--card)}
+.app-shell .plan-date{display:flex;gap:10px;align-items:center;padding:13px 16px;background:var(--background);border-bottom:1px solid var(--border)}
+.app-shell .plan-day.is-today{border-color:color-mix(in srgb,var(--primary) 35%,var(--border))}
+.app-shell .is-today .plan-date{background:var(--accent);color:var(--primary)}
+.app-shell .plan-block{padding:16px;gap:12px;border-bottom:1px solid var(--border);min-width:0;flex-wrap:wrap}
+.app-shell .plan-block:last-child{border-bottom:0}
+.app-shell .plan-block.completed{opacity:1}
+.app-shell .plan-block.completed strong{color:var(--muted)}
+.app-shell .plan-controls{gap:12px}
+.app-shell .plan-controls label{min-width:0}
+.app-shell .tag{border-radius:7px}
+.app-shell .modal{border-radius:18px}
+.app-shell .dashboard-details{background:var(--card);border-radius:12px}
+@media(max-width:1100px){
+ .app-shell .pdf-document-card{grid-template-columns:70px minmax(0,1fr)}
+ .app-shell .pdf-card-top .tag{font-size:10px;white-space:normal;text-align:center}
+ .app-shell .pdf-card-actions{grid-column:2;grid-row:4;max-width:none;justify-content:flex-start}
+ .app-shell .pdf-card-actions [data-slot=button]{width:auto}
+}
+@media(max-width:760px){
+ .app-shell .main-content{padding:18px 14px}
+ .app-shell .sidebar{border-radius:0 18px 18px 0}
+ .app-shell .topbar{margin-inline:8px}
+ .app-shell .today-grid{grid-template-columns:1fr}
+ .app-shell .today-grid .today-reading{display:flex;grid-column:auto}
+ .app-shell .today-reading [data-slot=button]{align-self:flex-start;margin-top:16px}
+ .app-shell .today-reading h3{font-size:20px}
+ .app-shell .filter-selects{width:100%}
+ .app-shell .filter-selects select{flex:1 1 140px;max-width:100%}
+ .app-shell .pdf-document-card{column-gap:12px;padding:16px;grid-template-columns:48px minmax(0,1fr)}
+ .app-shell .pdf-card-top .tag{display:none}
+ .app-shell .pdf-card-actions{grid-column:1/-1}
+ .app-shell .pdf-card-actions [data-slot=button]{flex:1}
+ .app-shell .plan-date{flex-wrap:wrap}
+ .app-shell .plan-block>div{min-width:0;flex-basis:calc(100% - 30px)}
+}
+@media(any-pointer:coarse){.app-shell .nav-item{min-height:44px}}
+@media(forced-colors:active){.app-shell .plan-day.is-today{border-color:Highlight}.material-subject-dot{border:1px solid CanvasText}}
+/* Keep filters on one predictable row when space permits. */
+.app-shell .global-filters{display:grid;grid-template-columns:1fr;gap:10px}
+.app-shell .filter-selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));width:100%;max-width:none}
+.app-shell .filter-selects select{width:100%;max-width:none}
+@media(min-width:1101px){.app-shell .pdf-document-card{grid-template-columns:80px minmax(0,1fr) auto}.app-shell .pdf-card-actions [data-slot=button]{min-width:150px}}
+@media(max-width:1000px){
+ .app-shell .plan-controls{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+ .app-shell .plan-controls label,.app-shell .plan-controls :is(input,select){width:100%;min-width:0}
+}
+@media(max-width:600px){
+ .app-shell .plan-controls{grid-template-columns:1fr}
+ .app-shell .plan-controls label{flex:auto}
+ .app-shell .filter-selects{grid-template-columns:1fr}
+}
+
+/* Foco original: preserve abstract arcs rather than an explicit letter E. */
+.estudapro-mark{display:block;flex-shrink:0;color:#142846}
+.dark .estudapro-mark{color:#e4ebf6}
+.app-shell .brand-icon.focus-brand,.brand-icon.focus-brand{background:transparent;border:0;box-shadow:none;color:#142846;width:40px;height:40px;padding:0}
+.app-shell .brand>span:last-child>span{color:var(--foreground)}

@@ -1,0 +1,44 @@
+/* A shared glass finish: keep each control's semantic background and text colors.
+   No per-button backdrop blur: the existing navigation surfaces supply the blur. */
+.app-shell {
+ --control-sheen:linear-gradient(165deg,#ffffff70 0%,#ffffff12 48%,#93b9eb18 100%);
+ --control-edge:inset 0 1px 0 #ffffffb3,inset 0 -1px 0 #6183b224;
+ --control-depth:0 2px 5px #203b6510;
+}
+.dark .app-shell {
+ --control-sheen:linear-gradient(165deg,#ffffff20 0%,#ffffff04 48%,#80adf112 100%);
+ --control-edge:inset 0 1px 0 #ffffff30,inset 0 -1px 0 #0003;
+ --control-depth:0 2px 5px #0002;
+}
+.app-shell :is(button,[data-slot=button]):not(:where(.pdf-color,.pdf-selection-grip,.mobile-backdrop,.flashcard-flip,.pdf-page-canvas button)) {
+ background-image:var(--control-sheen);
+ box-shadow:var(--control-edge),var(--control-depth);
+}
+.app-shell :is([data-slot=button],.icon-button,.text-action,.study-mode button,.tabs button,.timer-tabs button,.pdf-notes-tabs button,[role=tab]) {
+ border-radius:13px;
+}
+.app-shell :is([data-slot=button],.icon-button,.study-mode button,.tabs button,.timer-tabs button,.pdf-notes-tabs button) {
+ border:1px solid color-mix(in srgb,var(--border) 80%,var(--primary) 20%);
+}
+.app-shell [data-slot=button][data-variant=default] {
+ --control-sheen:linear-gradient(165deg,#ffffff20,transparent 65%,#071b4414);
+}
+.app-shell :is(button,[data-slot=button]):focus-visible {outline:3px solid var(--ring);outline-offset:3px}
+.app-shell :is(button,[data-slot=button]):disabled {box-shadow:none}
+.app-shell .study-mode button {white-space:nowrap;flex-shrink:0;gap:8px;padding-inline:16px}
+.app-shell .study-mode button[aria-pressed=true] {border-color:var(--primary)}
+.app-shell .flashcard-tile-top {margin-bottom:16px;row-gap:8px;line-height:1.6}
+.app-shell .flashcard-tile-top>span:last-child {overflow-wrap:anywhere;min-width:0}
+.app-shell .flashcard-tile>.flashcard-side-label {display:block;line-height:1.5}
+.app-shell .appearance-option {display:grid;grid-template-columns:22px minmax(0,1fr);align-items:center;gap:14px;padding:16px 22px;margin:0;min-height:76px}
+.app-shell .appearance-option input[type=checkbox] {margin:0;padding:0;width:22px;height:22px;align-self:center}
+.app-shell .appearance-option>span {min-width:0;line-height:1.5}
+.app-shell[data-reduce-transparency=true] {--control-sheen:none;--control-edge:inset 0 0 0 1px var(--border);--control-depth:0 1px 2px #203b650c}
+.app-shell[data-reduce-transparency=true] [data-slot=button][data-variant=default] {--control-sheen:none}
+@media(prefers-reduced-transparency:reduce) {
+ .app-shell,.dark .app-shell {--control-sheen:none;--control-edge:inset 0 0 0 1px var(--border)}
+ .app-shell [data-slot=button][data-variant=default] {--control-sheen:none}
+}
+@media(forced-colors:active) {
+ .app-shell :is(button,[data-slot=button]) {background-image:none;box-shadow:none}
+}

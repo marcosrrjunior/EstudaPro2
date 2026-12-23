@@ -1,0 +1,33 @@
+.app-shell.reader-app.clean-interface[data-reader-theme=paper][data-library-view]{
+ --sheet:#fff;--canvas:#f8f8f6;--ink:#141c2d;--soft:#5b6371;--rule:#e2e4e9;
+ --blue:#315dcc;--violet:#7043aa;--teal:#066e63;--accent-ink:var(--blue);
+ --ui-font:EstudaInter,Inter,system-ui,sans-serif;--book:Georgia,'Times New Roman',serif;
+ --ui-title:clamp(26px,3vw,32px);--ui-section:22px;--ui-item:16px;--ui-body:15px;--ui-label:14px;--ui-note:13px;
+ --unit:4px;--gap:calc(2 * var(--unit));--panel-pad:clamp(16px,3vw,24px);
+ --control:44px;--touch-area:44px;--radius:12px;--search-radius:14px;--panel-radius:18px;--dialog-radius:22px;
+ --float-shadow:0 8px 26px #10182a12,0 2px 5px #10182a08;
+ --on-accent:#fff;--field-rule:#818693;--danger-fill:#b22936;
+ --tint:color-mix(in srgb,var(--accent-ink) 11%,var(--sheet));
+ --hover-wash:color-mix(in srgb,var(--ink) 5%,var(--sheet));
+ --foreground:var(--ink);--card:var(--sheet);--border:var(--rule);--muted-foreground:var(--soft);
+ color:var(--ink);background:var(--canvas);font:400 var(--ui-body)/1.5 var(--ui-font);
+ &[data-library-view=notebooks]{--accent-ink:var(--teal)}
+ &[data-library-view=flashcards]{--accent-ink:var(--violet)}
+ --glass-fill:color-mix(in srgb,var(--sheet) 94%,transparent);--control-small:36px;--control-large:48px;--menu-radius:16px;
+ --space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;
+ --icon-sm:16px;--icon-md:20px;--icon-lg:24px;--icon-stroke:1.8;
+ --spin-time:1s;--press:90ms;--reveal:220ms;--hover:140ms;--select:160ms;--menu-in:200ms;--menu-out:150ms;
+ --dialog-in:240ms;--section-in:260ms;--panel-in:280ms;--ease:cubic-bezier(.22,.78,.24,1);
+ --danger-text:#b42332;--mint:#49efc3;
+ &[data-library-view=settings]{--accent-ink:#394559}
+ @media(any-pointer:coarse){--control-small:var(--touch-area)}
+}
+.dark .app-shell.reader-app.clean-interface[data-reader-theme=paper][data-library-view]{--field-rule:#858a96;--danger-fill:#b62939;--on-accent:#14171e;--danger-text:#ff9fa7;--mint:#006b5b;color-scheme:dark;--sheet:#232529;--canvas:#18191b;--ink:#f4f4f1;--soft:#bcbfc8;--rule:#ffffff20;--blue:#82aaff;--teal:#5fcebf;--violet:#bf9aff}
+.dark .app-shell.reader-app.clean-interface[data-reader-theme=paper][data-library-view]{
+ &[data-library-view=settings]{--accent-ink:#d3dae5}
+}
+
+.app-shell.reader-app.clean-interface[data-reader-theme=paper][data-library-view][data-reduce-transparency=true]{--glass-fill:var(--sheet)}
+@media(prefers-reduced-transparency:reduce){
+ .app-shell.reader-app.clean-interface[data-reader-theme=paper][data-library-view]{--glass-fill:var(--sheet)}
+}

@@ -1,0 +1,121 @@
+/* Quiet reader chrome; all content and input layers remain untouched. */
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean {background:var(--background)}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean .pdf-native-heading {background:var(--card);border-bottom:1px solid var(--border);gap:8px;padding:2px 12px;min-height:44px}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean .pdf-native-heading h1 {font-size:15px;font-weight:600;min-width:0}
+.app-shell .pdf-reader-clean .pdf-native-actions {gap:4px}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-clean .pdf-native-heading .icon-button {background:transparent;background-image:none;box-shadow:none;border:0;border-radius:10px}
+.pdf-save-indicator {display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean .pdf-annotation-tools {gap:4px;padding:3px 8px;border-radius:24px;background:var(--glass-surface);box-shadow:0 3px 10px #182b4512,inset 0 1px 0 #ffffff55;min-height:40px}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-clean .pdf-annotation-tools .pdf-tool-button {box-shadow:none;background-image:none;border:0;color:var(--foreground);border-radius:12px}
+.app-shell .pdf-reader-clean .pdf-tool-buttons {gap:2px}
+.app-shell .pdf-reader-clean .pdf-history-controls {border-left:1px solid var(--border);padding-left:4px}
+.pdf-current-color {display:block;width:20px;height:20px;border-radius:50%;border:1px solid #0002;box-shadow:0 0 0 2px var(--card)}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean .pdf-continuous-page {border-radius:0;box-shadow:0 1px 5px #182b4512}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean .pdf-reader-status {display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:4px 12px;min-height:44px;background:var(--background);gap:8px}
+.pdf-minimal-pages {grid-column:2;display:flex;align-items:center;border:1px solid var(--border);border-radius:24px;background:var(--glass-surface);padding:0 3px;box-shadow:0 2px 6px #182b4510}
+.app-shell .pdf-reader-clean .pdf-minimal-pages :is(button,.pdf-position-chip) {background:transparent;background-image:none;box-shadow:none;border:0;min-height:32px;padding:4px 8px}
+.app-shell .pdf-reader-clean .pdf-minimal-zoom {grid-column:3;justify-self:end;width:auto;max-width:110px;min-height:32px;padding:4px 24px 4px 8px;border:0;background-color:transparent;font-size:12px}
+.app-shell .pdf-reader-clean .pdf-secondary-actions {display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-block:8px}
+.app-shell .pdf-reader-clean .pdf-controls {border-top:1px solid var(--border);box-shadow:none;background:var(--card)}
+@media(any-pointer:coarse){
+ .app-shell .pdf-reader-clean .pdf-minimal-pages :is(button,.pdf-position-chip),.app-shell .pdf-reader-clean .pdf-minimal-zoom {min-height:44px}
+ .app-shell .pdf-reader.pdf-reader-native.pdf-reader-clean .pdf-native-heading .icon-button {min-width:44px;min-height:44px}
+}
+@media(max-width:600px){
+ .app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean .pdf-native-heading {gap:4px;padding-inline:6px;flex-wrap:nowrap}
+ .app-shell .pdf-reader-clean .pdf-save-indicator {font-size:11px}
+ .app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean .pdf-annotation-tools {max-width:calc(100% - 12px)}
+}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-clean .pdf-secondary-actions .icon-button {width:auto;height:auto;min-height:60px;display:flex;flex-direction:column;gap:6px;padding:8px}
+.app-shell .pdf-reader-clean .pdf-secondary-actions span {font-size:11px;line-height:1.4;white-space:normal}
+.app-shell .pdf-reader-clean .pdf-reading-clock small {display:none}
+.app-shell .pdf-reader-clean .pdf-reading-timer {background:transparent;border:0;box-shadow:none}
+
+/* Five header children must stay on one row; override the legacy four-column grid. */
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean .pdf-native-heading {display:flex;flex-wrap:nowrap}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-clean .pdf-native-heading h1 {flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-shell .pdf-reader-clean .pdf-native-heading>button,.app-shell .pdf-reader-clean .pdf-native-actions {flex-shrink:0}
+.app-shell .pdf-reader-clean .pdf-reading-clock>span {width:auto}
+@media(max-width:600px){
+ .app-shell .pdf-reader-clean .pdf-save-indicator:not([data-error=true]) {display:none}
+ .app-shell .pdf-reader-clean .pdf-save-indicator[data-error=true]>span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ .app-shell .pdf-reader-clean .pdf-reading-clock {gap:4px;padding-inline:4px;font-size:11px}
+ .app-shell .pdf-reader-clean .pdf-reading-clock>svg {display:none}
+ .app-shell .pdf-reader-clean .pdf-native-actions {gap:0}
+}
+@media(max-width:380px){
+ .app-shell .pdf-reader-clean .pdf-native-heading h1 {font-size:12px}
+ .app-shell .pdf-reader-clean .pdf-reading-timer>.icon-button {display:none}
+}
+
+/* The full controls replace the compact footer instead of stacking with it. */
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean :is(.pdf-reader-status,.pdf-controls)[hidden] {display:none}
+.app-shell .pdf-reader-clean .pdf-review-actions {padding:10px 0 14px}
+.app-shell .pdf-reader-clean .pdf-review-actions .button-row {display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.app-shell .pdf-reader-clean .pdf-review-actions .text-action {display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 12px;min-height:38px;line-height:1.25;white-space:nowrap;flex:1 0 auto;font-size:12px;border:1px solid var(--border);border-radius:12px}
+.app-shell .pdf-reader-clean .pdf-review-actions .text-action svg {flex-shrink:0}
+.app-shell .pdf-reader-clean .pdf-collapse-controls {flex-shrink:0;margin-left:auto}
+
+/* Keep the companion above the page, outside annotation mode. */
+.app-shell .pdf-reader-clean .pdf-reading-main{position:relative}
+.app-shell .pdf-reader-clean .pdf-tutor-pet{
+ position:absolute;inset:auto max(12px,env(safe-area-inset-right)) 56px auto;z-index:8;
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:48px;min-height:48px;
+ padding:4px 13px 4px 8px;border:1px solid var(--border);border-radius:28px;
+ background:var(--card);color:var(--foreground);box-shadow:0 4px 16px #0002;font-size:.875rem;font-weight:600
+}
+.app-shell .pdf-reader-clean .pdf-tutor-pet:focus-visible{outline:2px solid var(--ui-focus,#4379bd);outline-offset:3px}
+@media(hover:hover){.app-shell .pdf-reader-clean .pdf-tutor-pet:not(:disabled):hover{background:var(--accent)}}
+@media(max-width:460px){.app-shell .pdf-reader-clean .pdf-tutor-pet{padding:4px;inset-inline-end:8px}.pdf-tutor-pet span{display:none}}
+
+.app-shell .pdf-reader-clean>.pdf-reader-workspace.with-tutor{position:relative;grid-template-columns:minmax(0,1fr) minmax(280px,350px)}
+.pdf-tutor-panel{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;background:var(--card);color:var(--foreground);border-inline-start:1px solid var(--border)}
+.pdf-tutor-panel[hidden]{display:none}
+.pdf-tutor-panel>header{display:flex;align-items:start;justify-content:space-between;gap:8px;padding:14px;border-bottom:1px solid var(--border)}
+.pdf-tutor-panel>header h2{font-size:1rem}
+.pdf-tutor-panel>header p{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.pdf-tutor-body{padding:14px;display:grid;gap:12px}
+.pdf-tutor-body textarea{width:100%;resize:vertical}
+.pdf-tutor-body h3{margin-block:8px}
+@media(max-width:760px){
+ .app-shell .pdf-reader-clean>.pdf-reader-workspace.with-tutor{grid-template-columns:minmax(0,1fr)}
+ .pdf-tutor-panel{position:absolute;inset:auto 0 0;z-index:15;max-height:min(65dvh,100%);border:1px solid var(--border);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px #0002}
+}
+
+/* Compact controls float over the reading area without taking a row of the layout. */
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean .pdf-reader-status:not([hidden]){
+ position:absolute;inset:auto max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));z-index:7;
+ display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px;
+ padding:0;min-height:0;background:none;border:0;box-shadow:none;pointer-events:none;
+ transition:opacity var(--menu-out,150ms) ease;
+}
+.app-shell .pdf-reader-clean .pdf-reader-status .pdf-minimal-pages{gap:6px;background:none;border:0;box-shadow:none;padding:0}
+.app-shell .pdf-reader-clean .pdf-reader-status .pdf-minimal-pages>button,.app-shell .pdf-reader-clean .pdf-reader-status .pdf-minimal-zoom{
+ background:color-mix(in srgb,var(--card) 84%,transparent);border:1px solid var(--border);border-radius:999px;color:var(--foreground);min-height:44px;pointer-events:auto;
+}
+.app-shell .pdf-reader-clean .pdf-reader-status .pdf-minimal-pages>button{min-width:44px}
+.app-shell .pdf-reader-clean .pdf-reader-status[data-visible=false]:not(:has(:focus-visible)){opacity:0}
+.app-shell .pdf-reader-clean .pdf-reader-status[data-visible=false]:not(:has(:focus-visible)) :is(button,select){pointer-events:none}
+.app-shell[data-reduce-transparency=true] .pdf-reader-clean .pdf-reader-status :is(.pdf-minimal-pages>button,.pdf-minimal-zoom){background:var(--card)}
+@media(prefers-reduced-motion:reduce){.app-shell .pdf-reader-clean .pdf-reader-status{transition:none!important}}
+
+.samsung-preview{padding:14px 16px;margin:12px 0;border-radius:16px;background:var(--secondary);color:var(--foreground);font-size:14px}
+.samsung-preview summary{cursor:pointer;font-weight:600;padding:8px 0}
+.samsung-preview ol{max-height:32dvh;overflow:auto;list-style:none;padding:0;margin:0}
+.samsung-preview li{padding:6px 12px;margin:8px 0;overflow-wrap:anywhere}
+
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined.pdf-reader-clean {
+ .pdf-native-heading{min-height:44px;padding-block:0;flex-wrap:nowrap}
+ .pdf-native-heading .pdf-native-actions{align-items:center;flex-wrap:nowrap}
+ .pdf-reading-clock,.pdf-position-chip{font-variant-numeric:tabular-nums;white-space:nowrap}
+ .pdf-minimal-pages .pdf-position-chip{display:inline-flex;justify-content:center;align-items:center;gap:.45em;line-height:1.2;font-weight:500}
+ .pdf-position-chip>span:first-child{text-align:right;font-weight:700}
+ .pdf-position-chip>span:nth-child(2){opacity:.55}
+ .study-dock .dock-tabs{overflow-x:auto;flex-wrap:nowrap}
+ .study-dock .dock-tabs button{white-space:nowrap;flex-shrink:0}
+ @media(hover:hover){
+ }
+ @media(any-pointer:coarse){
+  .study-dock .dock-tabs button,.pdf-native-heading :is(.pdf-reading-clock,.icon-button),.pdf-minimal-pages button,.pdf-annotation-tools .pdf-tool-button{min-height:44px;min-width:44px}
+ }
+}

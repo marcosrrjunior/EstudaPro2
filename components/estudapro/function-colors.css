@@ -1,0 +1,67 @@
+/* Approved functional palette. Ink, chart series and user-selected subject colors
+   remain independent. Dark themes use bright text on subtle, opaque surfaces. */
+.app-shell{
+  --fn-content-fill:#255dce;--fn-content-ink:#255dce;
+  --fn-study-fill:#087866;--fn-study-ink:#087866;
+  --fn-practice-fill:#7543c5;--fn-practice-ink:#7543c5;
+  --fn-planning-fill:#996008;--fn-planning-ink:#996008;
+  --fn-analysis-fill:#087187;--fn-analysis-ink:#087187;
+  --fn-danger-fill:#bc3344;--fn-danger-ink:#bc3344;
+}
+.dark .app-shell{
+  --fn-content-ink:#8ab4ff;--fn-study-ink:#6ee0c6;
+  --fn-practice-ink:#c3a5ff;--fn-planning-ink:#f4c975;
+  --fn-analysis-ink:#79d5e7;--fn-danger-ink:#ff9aa7;
+}
+.app-shell [data-function=content]{--fn-fill:var(--fn-content-fill);--fn-ink:var(--fn-content-ink)}
+.app-shell [data-function=study]{--fn-fill:var(--fn-study-fill);--fn-ink:var(--fn-study-ink)}
+.app-shell [data-function=practice]{--fn-fill:var(--fn-practice-fill);--fn-ink:var(--fn-practice-ink)}
+.app-shell [data-function=planning]{--fn-fill:var(--fn-planning-fill);--fn-ink:var(--fn-planning-ink)}
+.app-shell [data-function=analysis]{--fn-fill:var(--fn-analysis-fill);--fn-ink:var(--fn-analysis-ink)}
+.app-shell [data-function]{
+  --primary:var(--fn-fill);--primary-foreground:#fff;
+  --accent:color-mix(in srgb,var(--fn-ink) 10%,var(--card));
+  --accent-foreground:var(--fn-ink);--ring:var(--fn-ink);
+}
+.app-shell .nav-item[data-function]>svg{color:var(--fn-ink)}
+.app-shell .nav-item.active[data-function]{position:relative;background:var(--accent);color:var(--foreground)}
+.app-shell .nav-item.active[data-function]::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:24px;border-radius:3px;background:var(--fn-ink)}
+.app-shell .nav-item[data-function]:hover{background:var(--accent)}
+.app-shell .nav-item[data-function] .nav-count{background:var(--accent);color:var(--fn-ink)}
+.app-shell .nav-live{background:var(--fn-study-ink)}
+.app-shell [data-function] :is(.eyebrow,.text-action,.empty-icon){color:var(--accent-foreground)}
+.app-shell .text-action[data-function],.app-shell .function-action[data-function]{color:var(--accent-foreground)}
+.app-shell .function-action[data-function]{background:var(--accent)}
+.app-shell [data-slot=button][data-function][data-variant=outline]{color:var(--accent-foreground);background:var(--accent)}
+.app-shell [data-function] [data-slot=button][data-variant=default],.app-shell [data-slot=button][data-function][data-variant=default]{background:var(--primary);color:var(--primary-foreground)}
+.app-shell [data-function] [data-slot=button][data-variant=default]:hover:not(:disabled){background:color-mix(in srgb,var(--primary) 88%,#000)}
+/* Semantic actions override the surrounding module identity. */
+.app-shell [data-slot=button][data-variant=destructive]{background:var(--fn-danger-fill);color:#fff}
+.app-shell [data-slot=button][data-variant=destructive]:hover:not(:disabled){background:color-mix(in srgb,var(--fn-danger-fill) 88%,#000)}
+.app-shell .destructive-action{color:var(--fn-danger-ink)!important}
+.app-shell [data-function] .flashcard-source>a{color:var(--fn-content-ink)}
+.app-shell .pdf-notes-tabs button[data-function=practice]{color:var(--fn-practice-ink)}
+.app-shell .pdf-notes-tabs button[data-function=practice][aria-pressed=true]{background:var(--accent);color:var(--fn-practice-ink);box-shadow:inset 0 -3px var(--fn-practice-ink)}
+/* The reader toolbar is dark in both themes, matching the approved reference. */
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools{background:#242b38;scrollbar-color:#657085 #242b38}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button{color:#c7d1e2;border-radius:9px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button[data-tool=select]{color:#94baff}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button:is([data-tool=text],[data-tool=ink],[data-tool=line]){color:#86dae6}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button[data-tool=highlight]{color:#f3cf70}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button:is([aria-pressed=true],[aria-expanded=true]){background:#424b5b;border-color:transparent;box-shadow:inset 0 -3px currentColor}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-color{border-color:#242b38}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-color[aria-pressed=true]{border-color:#626b7b;outline-color:#fff}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-apply-selection{background:#fff1a5;color:#222}
+.app-shell .pdf-ink-label{font-size:12px;color:#c7d1e2;flex-shrink:0}
+.app-shell .pdf-reader-native .pdf-reading-timer[data-state=running]{color:var(--fn-study-ink);background:color-mix(in srgb,var(--fn-study-ink) 10%,var(--card))}
+.app-shell .pdf-reader-native .pdf-reading-timer:is([data-state=manual],[data-state=idle],[data-state=background],[data-state=blocked],[data-state=limit]){color:var(--fn-planning-ink);background:color-mix(in srgb,var(--fn-planning-ink) 10%,var(--card))}
+.app-shell .pdf-reader-native .pdf-reading-timer .pdf-reading-clock strong{color:inherit}
+.app-shell .pdf-reading-summary{color:var(--fn-planning-ink);background:color-mix(in srgb,var(--fn-planning-ink) 8%,var(--card))}
+.app-shell .pdf-reading-summary[data-state=running]{color:var(--fn-study-ink);background:color-mix(in srgb,var(--fn-study-ink) 8%,var(--card))}
+@media(forced-colors:active){
+  .app-shell .nav-item.active[data-function]{outline:2px solid Highlight;outline-offset:-2px}
+  .app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}
+}
+
+.app-shell .today-grid article[data-function] .today-kicker{color:var(--accent-foreground)}
+.app-shell .today-grid article[data-function] [data-variant=outline]{color:var(--accent-foreground);background:var(--accent)}

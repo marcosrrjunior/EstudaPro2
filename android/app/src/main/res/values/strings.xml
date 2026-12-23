@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EstudaPro Leitor</string>
+    <string name="title_activity_main">EstudaPro Leitor</string>
+    <string name="package_name">io.estudapro.app</string>
+    <string name="custom_url_scheme">io.estudapro.app</string>
+</resources>

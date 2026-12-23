@@ -1,0 +1,59 @@
+/* Compact glass controls, opaque document surfaces. */
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined{background:var(--background);--reader-glass:var(--glass-surface,var(--card))}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-native-heading{background:var(--reader-glass);gap:6px}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-native-heading .icon-button:is([aria-pressed=true],[aria-expanded=true]){background:var(--primary,#2563eb);color:var(--primary-foreground,#fff);border-color:transparent}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined[data-annotating=false] .pdf-tools-region,
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined[data-annotating=false] #pdf-tool-hint{display:none}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-annotation-tools{background:var(--reader-glass);box-shadow:0 3px 12px #22447012;border:1px solid var(--border);margin-block:5px;border-radius:18px}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined[data-active-tool=select] .pdf-color-picker,
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined:not([data-active-tool=ink]) .pdf-width-presets,
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined[data-active-tool=erase] .pdf-color-picker{display:none}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-search-panel{margin:4px 10px;border:1px solid var(--border);border-radius:16px;background:var(--reader-glass);box-shadow:0 2px 8px #22447008}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-search-panel form{max-width:none}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-search-panel input{border:0;background:transparent}
+.pdf-search-count{white-space:nowrap;font-size:12px;padding:2px 6px;background:var(--accent);border-radius:14px}
+.pdf-search-details{font-size:11px;padding-bottom:3px}.pdf-search-details summary{cursor:pointer}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-stage{padding:8px 12px;background:var(--background)}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-continuous-page{border-radius:8px;box-shadow:0 2px 12px #22447016;overflow:hidden}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-annotation-list{margin:4px 8px 6px 0;border:1px solid var(--border);border-radius:18px;padding:12px;background:var(--reader-glass)}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-annotation-list li,
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-side-cards article{border:1px solid var(--border);border-radius:14px;background:var(--card);padding:12px;margin-block:8px;box-shadow:0 2px 5px #22447008}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-notes-tabs{gap:4px;padding:4px;border-bottom:1px solid var(--border)}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-notes-tabs button{border-radius:10px;min-height:40px}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-reader-status{align-items:center;justify-content:flex-end;border:0;background:var(--background);padding:3px 12px;font-size:11px}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-reader-status>span:last-child{display:none}
+.pdf-position-chip{border:1px solid var(--border);border-radius:20px;background:var(--card);color:var(--foreground);padding:4px 14px;min-height:32px;white-space:nowrap;cursor:pointer}
+.pdf-search-highlights{position:absolute;inset:0;pointer-events:none;z-index:4;mix-blend-mode:multiply}
+.pdf-search-highlights>div{position:absolute;background:#ffe96a88;border-radius:2px}
+.pdf-search-highlights>div.current{background:#ff963b99;outline:1px solid #b45309}
+@media(max-width:760px){.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-annotation-list{margin:4px;max-width:calc(100vw - 8px)}.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-reader-status{flex-wrap:wrap;gap:2px 8px}}
+@media(any-pointer:coarse){.pdf-position-chip{min-height:44px}}
+@media(forced-colors:active){.pdf-search-highlights>div{background:transparent;outline:2px solid Highlight}.pdf-search-highlights>div.current{outline:3px solid Highlight}}
+
+.pdf-outline ul{list-style:none;padding:0 0 0 12px}.pdf-outline li{padding:10px 0;border-bottom:1px solid var(--border)}.pdf-outline summary{cursor:pointer;padding:6px}.pdf-outline button{text-align:left;white-space:normal;overflow-wrap:anywhere;min-height:36px}
+
+
+/* Floating capsule: the full-width tool band no longer consumes document space.
+   Only the capsule/popover intercept input; the exposed sides remain scrollable. */
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-reading-main{position:relative;min-width:0}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-tools-region{
+ position:absolute;inset:8px 0 auto;z-index:20;
+ background:transparent;border:0;box-shadow:none;pointer-events:none;
+}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-annotation-tools{
+ width:max-content;max-width:calc(100% - 24px);margin:0 auto;
+ pointer-events:auto;box-shadow:0 8px 24px #17243d24;
+}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-context-tools{
+ top:calc(100% + 8px);pointer-events:auto;
+}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined[data-annotating=true] .pdf-stage{
+ padding-top:64px;scroll-padding-top:64px;
+}
+@media(any-pointer:coarse){
+ .app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined[data-annotating=true] .pdf-stage{padding-top:72px;scroll-padding-top:72px}
+}
+@media print{
+ .app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined .pdf-tools-region{display:none!important}
+ .app-shell .pdf-reader.pdf-reader-native.pdf-reader-refined[data-annotating=true] .pdf-stage{padding-top:0}
+}

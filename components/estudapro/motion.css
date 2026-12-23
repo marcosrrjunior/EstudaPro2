@@ -1,0 +1,79 @@
+/* Short feedback on navigation only; never transition canvas geometry,
+   page heights, blur or every descendant of the reader. */
+@media(prefers-reduced-motion:no-preference){
+ .app-shell :is(.nav-item,.reader-topbar nav button,.pdf-notes-tabs button,.tabs button,.timer-tabs button,[role=tab]){
+  transition:background-color var(--hover,140ms) ease-out,color var(--hover,140ms) ease-out,border-color var(--hover,140ms) ease-out,box-shadow var(--hover,140ms) ease-out;
+ }
+ .app-shell .mobile-backdrop{animation:estudapro-backdrop-in var(--menu-out,150ms) ease-out}
+}
+@keyframes estudapro-backdrop-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .app-shell :is(.nav-item,.reader-topbar nav button,.pdf-notes-tabs button,.tabs button,.timer-tabs button,[role=tab],.mobile-backdrop,.sidebar){
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+ }
+}
+
+/* Let the wordmark's highlighter follow the selected section. */
+@media(prefers-reduced-motion:no-preference){
+ #reader-navigation button[aria-current=page] span::before{
+  transform-origin:left center;
+  animation:ep-marker-sweep var(--section-in,260ms) var(--ease,ease-out);
+ }
+}
+@keyframes ep-marker-sweep{
+ from{transform:skewX(-17deg) scaleX(.12);opacity:.35}
+ to{transform:skewX(-17deg) scaleX(1);opacity:1}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ .app-shell.reader-app[data-reader-theme=paper]{
+  :is([data-slot=button],.paper-toggle,.paper-switch button,.nb-modes button,.fc-queues button,.icon-button,.ed-tag button,.ed-top>button,.library-menu summary,.library-menu-options>button,.pdf-folder-card,.flashcard-tile,.paper-resume>button,.flashcard-rating button){
+   transition:color var(--hover) ease,background-color var(--select) ease,border-color var(--hover) ease,box-shadow var(--hover) ease,scale var(--press) ease;
+  }
+  :is([data-slot=button],.icon-button,.library-menu summary,.ed-top>button,.flashcard-rating button):not(:disabled):active{scale:.975}
+  :is(.reader-topbar,.ep-prefs,.pdf-tools-region,.ed-tag,.pdf-folder-open,.paper-heading,.paper-question) .study-icon:not(.spin,.animate-spin){
+   transform-origin:center;transition:scale var(--select) var(--ease),color var(--hover) ease;
+  }
+  @media(hover:hover) and (pointer:fine){
+   :is(.reader-topbar button,.ep-prefs button,.ed-tag button,.pdf-folder-open,.paper-heading button,.paper-bookmark,.pdf-tool-button):enabled:hover>.study-icon:not(.spin,.animate-spin){scale:1.07}
+  }
+  .ep-prefs input[role=switch]{transition:background-color var(--select) ease}
+  .ep-prefs input[role=switch]::before{transition:transform var(--menu-in) var(--ease)}
+  .study-icon:is(.spin,.animate-spin){animation:spin var(--spin-time) linear infinite}
+  @supports not selector(details::details-content){
+   .library-menu[open]>.library-menu-options{animation:ep-menu-show var(--menu-in) var(--ease)}
+  }
+  :is(.pdf-reading-clock,.pdf-reading-timer,.nb-dock button,.ep-next button,.practice-grades button){
+   transition:background-color var(--select) ease,color var(--hover) ease,scale var(--press) ease
+  }
+  :is(.pdf-reading-clock,.nb-dock button,.ep-next button,.practice-grades button):enabled:active{scale:.98}
+  .toast,.pdf-toast{animation:ep-dialog-show var(--menu-in) var(--ease)}
+  .pdf-reading-timer[data-running=true] .pdf-reading-clock>svg{animation:ep-resume var(--panel-in) var(--ease)}
+
+  dialog.modal[open]:not(:has(.paper-review-head)){animation:ep-dialog-show var(--dialog-in) var(--ease)}
+  dialog.modal[open]::backdrop{animation:estudapro-backdrop-in var(--menu-in) ease}
+  @supports selector(details::details-content){
+   :is(.library-menu,.pdf-more-menu,.pdf-page-text)::details-content{transition:opacity var(--menu-out) ease,content-visibility var(--menu-out) allow-discrete}
+   :is(.library-menu,.pdf-more-menu,.pdf-page-text)[open]::details-content{opacity:1;transition-duration:var(--menu-in)}
+   :is(.library-menu,.pdf-more-menu,.pdf-page-text):not([open])::details-content{opacity:0;pointer-events:none}
+  }
+ }
+}
+@keyframes ep-menu-show{from{opacity:0}to{opacity:1}}
+@keyframes ep-dialog-show{from{opacity:0;translate:0 6px}to{opacity:1;translate:none}}
+@media(prefers-reduced-motion:reduce){
+ .app-shell.reader-app[data-reader-theme=paper] :is([data-slot=button],.study-icon,.pdf-folder-card,.library-menu-options,.icon-button,.paper-toggle,.paper-cover,.ep-prefs input,dialog.modal){
+  transition:none;animation:none
+ }
+}
+
+@media(forced-colors:active){
+ .app-shell.reader-app :is(button[aria-pressed=true],button[aria-current=page],summary:focus-visible){outline:2px solid Highlight;outline-offset:-3px}
+}
+
+@keyframes ep-resume{from{opacity:.45;scale:.84}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:reduce){
+ .app-shell.reader-app[data-reader-theme=paper] :is(button,summary,dialog,.study-dock,.palette-popup,.pdf-tools-region,.toast,.pdf-toast,.nb-dock,.flashcard-revealed,.study-icon,.ep-shapes,.pdf-reading-clock>svg){
+  animation:none!important;transition:none!important;scroll-behavior:auto!important
+ }
+}

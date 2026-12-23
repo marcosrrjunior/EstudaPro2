@@ -1,0 +1,193 @@
+/* Quiet, content-first interface. Kept separate from document rendering styles. */
+.app-shell.reader-app[data-library-view].clean-interface{--background:#fff;--foreground:#242424;--card:#fff;--border:#e8e8e8;--input:#ddd;--muted:#686868;--muted-foreground:#686868;--accent:#f1f1f1;--primary:#252525;--section-solid:#252525;--section-tint:#f6f6f6;--bh-on-section:#fff;background:var(--background);color:var(--foreground);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+.dark .app-shell.reader-app[data-library-view].clean-interface{--background:#212121;--foreground:#ececec;--card:#272727;--border:#3d3d3d;--input:#555;--muted:#b4b4b4;--muted-foreground:#b4b4b4;--accent:#353535;--primary:#ececec;--section-solid:#ececec;--section-tint:#2b2b2b;--bh-on-section:#202020}
+.app-shell.reader-app[data-library-view].clean-interface .reader-topbar{background:#f7f7f7;color:var(--foreground);border:0;box-shadow:none;backdrop-filter:none;padding:16px;gap:22px}
+.dark .app-shell.reader-app[data-library-view].clean-interface .reader-topbar{background:#171717}
+.app-shell.reader-app[data-library-view].clean-interface .reader-topbar .reader-brand{color:var(--foreground);font-size:23px;gap:10px}
+.app-shell.reader-app[data-library-view].clean-interface .reader-topbar nav button[data-section]{color:var(--foreground);background:transparent;border:0;box-shadow:none;font-weight:500;gap:12px;min-height:48px;font-size:15px}
+.app-shell.reader-app[data-library-view].clean-interface .reader-topbar nav button[data-section][aria-current=page]{background:var(--accent);color:var(--foreground);box-shadow:none}
+.app-shell.reader-app[data-library-view].clean-interface .reader-topbar .reader-account>:is(.icon-button,details>summary){color:var(--foreground);background:transparent}
+.app-shell.reader-app[data-library-view].clean-interface .reader-topbar :is(button,a,summary):focus-visible{outline:2px solid #638cc5;outline-offset:3px}
+.reader-profile{display:flex;align-items:center;gap:10px;font-size:14px;overflow-wrap:anywhere}.reader-avatar{display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--accent)}
+.app-shell.reader-app[data-library-view].clean-interface>.main-content{max-width:1440px;padding:40px clamp(20px,4vw,64px);min-width:0}
+.app-shell.reader-app[data-library-view].clean-interface :is(.pdf-library-layout,.flashcards-page)>.page-title,.app-shell.reader-app[data-library-view].clean-interface .nb>header{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;min-height:0;margin:0 0 24px;overflow:visible}
+.app-shell.reader-app[data-library-view].clean-interface :is(.page-title,.nb>header)::after{display:none}
+.app-shell.reader-app[data-library-view].clean-interface :is(.study-artwork,.study-title-artwork){display:none}
+.app-shell.reader-app[data-library-view].clean-interface :is(.page-title,.nb>header) h1{font-size:clamp(24px,2.5vw,30px);line-height:1.2;letter-spacing:-.04em;font-family:inherit;font-weight:650;margin-bottom:8px}
+.app-shell.reader-app[data-library-view].clean-interface :is(.page-title,.nb>header) p{font-size:16px;color:var(--muted)}
+.app-shell.reader-app[data-library-view].clean-interface [data-slot=button]{border-radius:var(--radius,12px);font-weight:550;background-image:none;box-shadow:none;backdrop-filter:none;transition:background-color var(--select,160ms) ease;min-height:var(--control,44px)}
+.app-shell.reader-app[data-library-view].clean-interface [data-slot=button][data-variant=default]{background:var(--section-solid);color:var(--bh-on-section);border-color:transparent;box-shadow:none}
+.app-shell.reader-app[data-library-view].clean-interface .library-workspace{display:flex;flex-direction:column;gap:26px}
+.app-shell.reader-app[data-library-view].clean-interface .library-folder-sidebar{position:static;max-height:none;overflow:visible;width:100%;border:0;padding:0}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-folder-navigation{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-folder-navigation nav{display:flex;flex-direction:row;flex-wrap:wrap;gap:6px}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-folder-navigation nav button{font-size:14px;font-weight:500;color:var(--muted);border:0;background:transparent;padding:10px 12px;min-height:44px}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-folder-navigation nav button[aria-current=page]{background:var(--accent);color:var(--foreground)}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-library-layout .pdf-folder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-library-layout .pdf-folder-card[data-folder-tone]{background:color-mix(in srgb,var(--folder-color) 9%,var(--card));border:1px solid transparent;border-radius:16px;padding:8px;box-shadow:none;transition:background var(--menu-out,150ms)}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-library-layout .pdf-folder-card:hover{border-color:var(--border)}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-folder-open{min-height:76px;gap:12px;padding:8px}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-folder-open strong{font-size:15px;font-weight:600;line-height:1.4}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-folder-open small{font-size:14px;color:var(--muted);margin-top:5px}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-tools{gap:12px;margin-bottom:28px}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-tools .search-field{background:var(--section-tint);border:1px solid var(--border);border-radius:18px;min-height:48px}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-tools .search-field input{background:transparent;font-size:15px}
+.app-shell.reader-app[data-library-view].clean-interface .library-list-heading{border:0;padding-bottom:12px;gap:12px}
+.app-shell.reader-app[data-library-view].clean-interface .library-list-heading h2{font-size:22px;color:var(--foreground);font-weight:600}
+.app-shell.reader-app[data-library-view].clean-interface .library-list-heading h2 span{background:var(--accent);color:var(--muted);font-size:13px}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-list{border:0;background:transparent;border-radius:0;box-shadow:none}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-row{border-radius:0!important;border-bottom:1px solid var(--border);border-top:0;padding:20px 4px;gap:14px;grid-template-columns:42px minmax(120px,1fr) auto auto 40px;background:transparent}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-row:hover{background:var(--section-tint)}
+.app-shell.reader-app[data-library-view].clean-interface .library-file-symbol{background:transparent;color:#b65858;width:36px;border-radius:0}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-title{font-size:16px;font-weight:600;line-height:1.4}
+.app-shell.reader-app[data-library-view].clean-interface .library-subject-badge{background:none;border:0;padding:0;color:var(--muted)}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-row>button:where(:not(.paper-book)){background:var(--accent);color:var(--foreground);border:0;box-shadow:none;min-height:40px}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-position{font-size:13px;color:var(--muted)}
+.app-shell.reader-app[data-library-view].clean-interface .flashcards-summary>span{border:1px solid var(--border);border-radius:16px;background:var(--section-tint);color:var(--foreground)}
+.app-shell.reader-app[data-library-view].clean-interface .flashcards-panel>.panel-heading,.app-shell.reader-app[data-library-view].clean-interface .nb>.nb-controls{border-top:1px solid var(--border);background:var(--section-tint)}
+.app-shell.reader-app[data-library-view].clean-interface .flashcards-panel>.panel-heading h2{color:var(--foreground)}
+.app-shell.reader-app[data-library-view].clean-interface .reader-footer{text-transform:none;letter-spacing:0;border:0;color:var(--muted)}
+.app-shell.reader-app[data-library-view].clean-interface .reader-appearance label{background:var(--card);color:var(--foreground)}
+@media(min-width:1000px){
+ .app-shell.reader-app[data-library-view].clean-interface{padding-left:232px}
+ .app-shell.reader-app[data-library-view].clean-interface .reader-topbar{position:fixed;inset:0 auto 0 0;width:232px;height:100dvh;display:flex;flex-direction:column;align-items:stretch;padding:28px 16px;z-index:25}
+ .app-shell.reader-app[data-library-view].clean-interface .reader-topbar nav{flex-direction:column;margin:12px 0 auto;gap:8px;width:100%}
+ .app-shell.reader-app[data-library-view].clean-interface .reader-topbar nav button[data-section]{justify-content:flex-start;width:100%;padding:12px}
+ .app-shell.reader-app[data-library-view].clean-interface .reader-account{flex-wrap:wrap;border-top:1px solid var(--border);padding-top:12px}
+ .app-shell.reader-app[data-library-view].clean-interface .reader-appearance label{top:auto;bottom:100%;left:0;right:auto}
+}
+@media(max-width:999px){
+ .app-shell.reader-app[data-library-view].clean-interface .reader-profile{display:none}
+ .app-shell.reader-app[data-library-view].clean-interface .reader-topbar{position:sticky;top:0;min-height:56px;flex-wrap:wrap;gap:8px;padding:8px 16px}
+ .app-shell.reader-app[data-library-view].clean-interface .reader-topbar .reader-brand{font-size:19px}
+ .app-shell.reader-app[data-library-view].clean-interface>.main-content{padding:28px 20px}
+ .app-shell.reader-app[data-library-view].clean-interface .library-document-row{grid-template-columns:36px minmax(0,1fr) auto 36px}
+ .app-shell.reader-app[data-library-view].clean-interface .library-document-position{display:none}
+}
+@media(max-width:600px){
+ .app-shell.reader-app[data-library-view].clean-interface .reader-topbar nav{order:3;flex-basis:100%;gap:4px}
+ .app-shell.reader-app[data-library-view].clean-interface .reader-topbar nav button[data-section]{flex-direction:row;gap:7px;font-size:13px;padding:8px;min-height:44px}
+ .app-shell.reader-app[data-library-view].clean-interface .reader-account{margin-left:auto}
+ .app-shell.reader-app[data-library-view].clean-interface>.main-content{padding:24px 16px}
+ .app-shell.reader-app[data-library-view].clean-interface .page-title{flex-wrap:wrap;gap:18px}
+ .app-shell.reader-app[data-library-view].clean-interface .library-document-row{grid-template-columns:32px minmax(0,1fr) 36px;gap:10px}
+ .app-shell.reader-app[data-library-view].clean-interface .library-document-row>button:where(:not(.paper-book)){grid-column:2;grid-row:2;justify-self:start}
+ .app-shell.reader-app[data-library-view].clean-interface .library-document-row>.library-menu{grid-column:3;grid-row:1}
+ .app-shell.reader-app[data-library-view].clean-interface .library-sort{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.app-shell.reader-app[data-library-view].clean-interface *{animation:none!important;transition:none!important}}
+
+/* Shared controls and surfaces replace the previous section-color theme. */
+.app-shell.reader-app[data-library-view].clean-interface{--library-blue:#587b9d;--library-violet:#82739c;--library-teal:#658578;--destructive:#b83232}
+.app-shell.reader-app[data-library-view].clean-interface :is(.page-title,.nb>header) p,.app-shell.reader-app[data-library-view].clean-interface .nb>header>small{display:none}
+.app-shell.reader-app[data-library-view].clean-interface :is(.page-title,.nb>header) h1{color:var(--foreground)}
+.app-shell.reader-app[data-library-view].clean-interface :is(.panel,.flashcard-item,.nb article,.nb-empty,.modal,.library-menu-options){background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:16px;box-shadow:none;backdrop-filter:none}
+.app-shell.reader-app[data-library-view].clean-interface [data-slot=button][data-variant=outline]{background:transparent;color:var(--foreground);border:1px solid var(--border)}
+.app-shell.reader-app[data-library-view].clean-interface [data-slot=button][data-variant=destructive]{background:var(--destructive);color:white;border-color:transparent}
+.app-shell.reader-app[data-library-view].clean-interface :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--foreground);box-shadow:none;min-height:44px}
+.app-shell.reader-app[data-library-view].clean-interface .flashcards-summary{background:none;border:0;box-shadow:none;color:var(--foreground);padding:0;gap:12px}
+.app-shell.reader-app[data-library-view].clean-interface .flashcards-summary>span>strong{display:block;color:var(--foreground);font-size:25px;margin-bottom:6px}
+.app-shell.reader-app[data-library-view].clean-interface :where(.pdf-folder-card)[data-folder-tone]{--folder-color:#6585a8}
+.app-shell.reader-app[data-library-view].clean-interface [data-folder-tone=violet]{--folder-color:#8b79ab}
+.app-shell.reader-app[data-library-view].clean-interface [data-folder-tone=teal]{--folder-color:#648e7f}
+.app-shell.reader-app[data-library-view].clean-interface [data-folder-tone=amber]{--folder-color:#a98c55}
+.app-shell.reader-app[data-library-view].clean-interface [data-folder-tone=rose]{--folder-color:#aa7785}
+.app-shell.reader-app[data-library-view].clean-interface [data-folder-tone=indigo]{--folder-color:#7482ad}
+.app-shell.reader-app[data-library-view].clean-interface .library-file-symbol{color:var(--muted);background:none}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-folder-open{min-height:60px}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-folders{margin:0}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-row{padding-block:16px}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-reader.pdf-reader-clean .pdf-native-heading{background:var(--card);color:var(--foreground);border-bottom:1px solid var(--border);box-shadow:none;backdrop-filter:none;border-radius:0}
+.app-shell.reader-app[data-library-view].clean-interface .pdf-reader.pdf-reader-clean .pdf-annotation-tools{background:var(--card);box-shadow:0 3px 14px #0000000b;border:1px solid var(--border);backdrop-filter:none}
+.reader-brand-row{display:flex;align-items:center;justify-content:space-between;gap:6px}.reader-brand-row .reader-brand{min-width:0}.sidebar-toggle{flex-shrink:0}
+.app-shell.reader-app[data-library-view].clean-interface .reader-brand span{color:var(--foreground);font-weight:650;font-size:19px}
+@media(min-width:1000px){
+ .app-shell.reader-app[data-library-view].clean-interface[data-sidebar-collapsed=true]{padding-left:76px}
+ .app-shell.reader-app[data-library-view].clean-interface[data-sidebar-collapsed=true] .reader-topbar{width:76px;padding-inline:12px}
+ .app-shell.reader-app[data-library-view].clean-interface[data-sidebar-collapsed=true] .reader-brand{display:none}
+ .app-shell.reader-app[data-library-view].clean-interface[data-sidebar-collapsed=true] .reader-brand-row{justify-content:center}
+ .app-shell.reader-app[data-library-view].clean-interface[data-sidebar-collapsed=true] .reader-topbar nav button{justify-content:center;padding-inline:12px}
+ .app-shell.reader-app[data-library-view].clean-interface[data-sidebar-collapsed=true] .reader-topbar nav button span,.app-shell.reader-app[data-library-view].clean-interface[data-sidebar-collapsed=true] .reader-profile>span:last-child{display:none}
+ .app-shell.reader-app[data-library-view].clean-interface[data-sidebar-collapsed=true] .reader-account{justify-content:center}
+ .app-shell.reader-app[data-library-view].clean-interface[data-sidebar-collapsed=true] .reader-appearance summary{font-size:0}
+ .app-shell.reader-app[data-library-view].clean-interface:has(.pdf-reader){padding-left:0}
+ .app-shell.reader-app[data-library-view].clean-interface:has(.pdf-reader)>.reader-topbar{display:none}
+ .app-shell.reader-app[data-library-view].clean-interface:has(.pdf-reader)>.main-content{max-width:none;padding:0}
+}
+@media(max-width:999px){.sidebar-toggle{display:none}}
+@media(forced-colors:active){.app-shell.reader-app[data-library-view].clean-interface .reader-topbar nav button[aria-current=page]{outline:2px solid Highlight}}
+
+.clean-interface .reader-appearance>summary{display:flex;align-items:center;gap:8px;list-style:none;color:var(--foreground)}
+.clean-interface .reader-appearance summary::-webkit-details-marker{display:none}
+.clean-interface .appearance-options{position:absolute;z-index:45;right:0;top:100%;width:236px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:5px;box-shadow:0 6px 24px #0002}
+.clean-interface .reader-appearance .appearance-options label{position:static;display:flex;width:100%;align-items:center;gap:10px;min-height:44px;padding:8px;border:0;box-shadow:none}
+@media(min-width:1000px){.clean-interface .appearance-options{inset:auto auto 100% 0}.clean-interface[data-sidebar-collapsed=true] .reader-appearance summary span{display:none}}
+.app-shell.reader-app.clean-interface{--command-hit:40px}
+@media(any-pointer:coarse){.app-shell.reader-app.clean-interface{--command-hit:48px}}
+.app-shell.reader-app.clean-interface :is(.library-menu>summary,.pdf-native-heading>button,.pdf-native-actions>button,.pdf-more-menu>summary,.pdf-annotation-tools .pdf-tool-button:not(.pdf-apply-selection)){
+ display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:var(--command-hit);height:var(--command-hit);min-width:var(--command-hit);min-height:var(--command-hit);padding:0;border-radius:12px;border:1px solid transparent;background:transparent;color:var(--foreground);box-shadow:none
+}
+@media(any-pointer:coarse){.app-shell.reader-app.clean-interface .library-document-row{grid-template-columns:36px minmax(0,1fr) auto auto 48px}.app-shell.reader-app.clean-interface .pdf-annotation-tools{max-width:100%;overflow-x:auto;flex-wrap:nowrap}}
+@media(any-pointer:coarse) and (max-width:999px){.app-shell.reader-app.clean-interface .library-document-row{grid-template-columns:36px minmax(0,1fr) auto 48px}}
+@media(any-pointer:coarse) and (max-width:600px){.app-shell.reader-app.clean-interface .library-document-row{grid-template-columns:32px minmax(0,1fr) 48px}}
+
+/* Library rows and filters share one surface per control. */
+.app-shell.reader-app.clean-interface .pdf-library-layout .pdf-folder-card[data-folder-tone]{padding:4px 8px;background:var(--card);border:1px solid var(--border);border-radius:15px;gap:4px}
+.app-shell.reader-app.clean-interface .pdf-library-layout .pdf-folder-card .pdf-folder-open{background:none;border:0;box-shadow:none;border-radius:10px;padding:8px;gap:12px;min-height:56px}
+.app-shell.reader-app.clean-interface .pdf-folder-open small{margin-top:2px;font-size:.8125rem}
+.app-shell.reader-app.clean-interface .library-document-tools .search-field{border-radius:14px;gap:10px;padding:0 14px;color:var(--muted);box-shadow:none}
+.app-shell.reader-app.clean-interface .library-document-tools .search-field input:not([type=checkbox]){background:none;border:0;border-radius:0;padding:0;box-shadow:none;outline:none;min-height:44px}
+.app-shell.reader-app.clean-interface .library-document-tools .search-field:focus-within{outline:2px solid #497bc9;outline-offset:2px}
+.app-shell.reader-app.clean-interface .library-manage{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--foreground);font:inherit;font-size:.875rem;font-weight:550;box-shadow:none;white-space:nowrap}
+.app-shell.reader-app.clean-interface .library-document-info>.library-document-title{font-size:1.0625rem;font-weight:600;line-height:1.35;letter-spacing:-.015em;text-decoration:none;background:none;box-shadow:none;border:0;border-radius:4px;padding:4px 0;text-align:start;max-width:100%;white-space:normal}
+@media(hover:hover){.app-shell.reader-app.clean-interface .library-document-title:hover{text-decoration:underline;text-underline-offset:3px}.app-shell.reader-app.clean-interface .library-manage:hover{background:var(--accent)}}
+.app-shell.reader-app.clean-interface .nb>.nb-controls:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:12px;padding:0;background:transparent;border:0;box-shadow:none}
+.app-shell.reader-app.clean-interface .nb>.nb-controls[hidden]{display:none}
+.app-shell.reader-app.clean-interface .nb-controls label{min-width:0;font-size:.875rem;color:var(--muted);gap:5px}
+.app-shell.reader-app.clean-interface .nb-controls select{width:100%;min-width:0;max-width:100%;font-size:.9375rem}
+.app-shell.reader-app.clean-interface .nb-controls button{white-space:nowrap;padding-inline:18px}
+@media(max-width:680px){
+.app-shell.reader-app.clean-interface .library-document-tools{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+.app-shell.reader-app.clean-interface .library-document-tools>.search-field{grid-column:1/-1;min-width:0;width:100%;box-sizing:border-box}
+.app-shell.reader-app.clean-interface .library-document-tools>select{min-width:0;width:100%;max-width:none}
+.app-shell.reader-app.clean-interface .nb>.nb-controls:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.app-shell.reader-app.clean-interface .nb-controls>button{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:410px){.app-shell.reader-app.clean-interface .nb>.nb-controls:not([hidden]),.app-shell.reader-app.clean-interface .library-document-tools{grid-template-columns:minmax(0,1fr)}.app-shell.reader-app.clean-interface .library-manage{justify-self:start}}
+
+
+.app-shell.reader-app[data-library-view].clean-interface .library-document-info>.library-folder-badge{display:flex;align-items:center;gap:5px}
+@media(max-width:680px){
+.app-shell.reader-app[data-library-view].clean-interface .library-document-list>.library-document-row{grid-template-columns:32px minmax(0,1fr) auto;grid-template-areas:"file info menu" ". page resume";gap:6px 10px;padding:14px 2px;align-items:center}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-row>.library-file-symbol{grid-area:file;align-self:start}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-row>.library-document-info{grid-area:info}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-row>.library-menu{grid-area:menu;justify-self:end;align-self:start}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-row>.library-document-position{grid-area:page;display:block;color:var(--muted);font-size:.8125rem}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-row>button:where(:not(.paper-book)){grid-area:resume;justify-self:end}
+.app-shell.reader-app[data-library-view].clean-interface .library-document-info p{margin:0;line-height:1.45}
+}
+
+/* Library explorer: folders stay reachable while browsing any location. */
+.library-explorer .library-breadcrumb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;color:var(--muted);font-size:.875rem;overflow-wrap:anywhere}
+.library-explorer .library-breadcrumb [aria-current]{color:var(--foreground);font-weight:600}
+.library-explorer .library-breadcrumb button{min-height:40px}
+.library-explorer .library-column-labels,.library-explorer .library-size-column{display:none}
+@media(min-width:900px){
+ .app-shell.reader-app[data-library-view].clean-interface .library-explorer .library-workspace{display:grid;grid-template-columns:minmax(170px,210px) minmax(0,1fr);align-items:start;gap:20px}
+ .app-shell.reader-app[data-library-view].clean-interface .library-explorer .library-folder-sidebar{border-inline-end:1px solid var(--border);padding-inline-end:12px}
+ .library-explorer .pdf-folder-navigation,.library-explorer .pdf-folder-navigation nav{display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+ .library-explorer .pdf-folder-navigation nav button{justify-content:flex-start;text-align:start}
+ .app-shell.reader-app[data-library-view].clean-interface .pdf-library-layout.library-explorer .pdf-folder-grid{grid-template-columns:minmax(0,1fr);gap:5px}
+ .app-shell.reader-app[data-library-view].clean-interface .pdf-library-layout.library-explorer .pdf-folder-card[data-folder-tone]{padding:0;border:0;background:transparent;border-radius:10px}
+ .app-shell.reader-app[data-library-view].clean-interface .pdf-library-layout.library-explorer .pdf-folder-card .pdf-folder-open{min-height:44px;padding:4px 6px;gap:7px}
+ .library-explorer .pdf-folder-card>.library-menu{margin-inline-start:auto}
+}
+@media(min-width:1180px){
+ .library-explorer{--library-columns:36px minmax(100px,1fr) 66px 116px 100px var(--command-hit,40px)}
+ .app-shell.reader-app[data-library-view].clean-interface .library-explorer .library-document-row,.library-explorer .library-column-labels{display:grid;grid-template-columns:var(--library-columns);gap:10px;align-items:center;padding:10px 4px}
+ .library-explorer .library-column-labels{color:var(--muted);font-size:.8125rem;border-bottom:1px solid var(--border)}
+ .library-explorer .library-column-labels span:first-child{grid-column:1/3}
+ .library-explorer .library-column-labels span:last-child{grid-column:5/7}
+ .library-explorer .library-size-column{display:block;color:var(--muted);font-size:.8125rem}
+ .library-explorer .library-inline-size{display:none}
+}

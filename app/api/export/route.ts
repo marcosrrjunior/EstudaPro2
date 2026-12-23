@@ -1,0 +1,20 @@
+import {privateJson} from '@/lib/http';
+import {env} from '@/server/local-env';
+import {getChatGPTUser} from '../../chatgpt-auth';
+import {getPreferences,getState,initializeUser,type DB} from '@/lib/repository';
+import {csv,type Filter} from '@/lib/domain';
+import {xlsx} from '@/lib/xlsx';
+import type {State} from '@/lib/types';
+import {exportCards,exportRows} from '@/lib/export';
+export const dynamic='force-dynamic';
+export async function GET(request:Request){try{const user=await getChatGPTUser();if(!user)return privateJson({error:'Entre para exportar seus dados.'},{status:401});if(!env.DB)return privateJson({error:'Banco indisponível.'},{status:503});const db=env.DB as unknown as DB;await initializeUser(db,user.userId);const params=new URL(request.url).searchParams,format=params.get('format')??'csv',type=params.get('type')??'sessions';if(!['csv','xlsx','json'].includes(format)||!['sessions','questions','reviews','planning','mocks','coverage','targets','flashcards','all'].includes(type))return privateJson({error:'Formato de exportação inválido.'},{status:400});const f:Filter={};for(const k of ['examId','subjectId','activity','from','to'] as const){const v=params.get(k);if(v)f[k]=v}const headers:Record<string,string>={'Cache-Control':'private, no-store','Vary':'Cookie, oai-authenticated-user-id','X-Content-Type-Options':'nosniff','Content-Disposition':`attachment; filename="estudapro-${type}.${format}"`};
+ if(type==='all'){if(format!=='json')return privateJson({error:'O backup completo usa JSON.'},{status:400});const names=['notebooks','notebook_items','flashcards','study_targets','study_target_entries','reader_preferences','study_sync','highlight_grades','highlight_undo','pdf_folders','pdf_folder_items','users','user_preferences','pdf_documents','pdf_annotations','exams','subjects','topics','subtopics','exam_subjects','exam_topics','study_plans','study_plan_items','study_sessions','study_session_pauses','question_sessions','question_attempts','mock_exams','mock_exam_results','review_schedules','review_events','study_goals','performance_snapshots','recommendations','audit_logs'];const results=await db.batch(names.map(name=>db.prepare(name==='pdf_folder_items'?'SELECT * FROM pdf_folder_items WHERE pdf_id IN (SELECT id FROM pdf_documents WHERE user_id=?1) AND folder_id IN (SELECT id FROM pdf_folders WHERE user_id=?1)':name==='notebook_items'?'SELECT * FROM notebook_items WHERE book_id IN (SELECT id FROM notebooks WHERE user_id=?)':`SELECT * FROM ${name} WHERE ${name==='users'?'id':'user_id'}=?`).bind(user.userId)));return new Response(JSON.stringify({version:1,exportedAt:new Date().toISOString(),data:Object.fromEntries(names.map((n,i)=>[n,results[i].results??[]]))},null,2),{headers:{...headers,'Content-Type':'application/json; charset=utf-8'}})}
+ async function cards(db:DB,owner:string){
+  const queries=['flashcards','subjects'];
+  if(f.examId)queries.push('exam_subjects');
+  const [cards,subjects,links]=await db.batch(queries.map(name=>db.prepare('SELECT * FROM '+name+' WHERE user_id=?').bind(owner)));
+  return exportCards({flashcards:(cards.results??[]) as unknown as State['flashcards'],subjects:(subjects.results??[]) as unknown as State['subjects'],
+    examSubjects:(links?.results??[]) as unknown as State['examSubjects'],preferences:await getPreferences(db,owner)},f);
+ }
+ const rows=type==='flashcards'?await cards(db,user.userId):exportRows(await getState(db,user.userId),type,f);if(format==='json')return new Response(JSON.stringify(rows,null,2),{headers:{...headers,'Content-Type':'application/json; charset=utf-8'}});if(format==='xlsx'){const data=xlsx(rows);return new Response(data.buffer as ArrayBuffer,{headers:{...headers,'Content-Type':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}})}return new Response(csv(rows.length?rows:[{mensagem:'Nenhum registro encontrado nos filtros selecionados.'}]),{headers:{...headers,'Content-Type':'text/csv; charset=utf-8'}})
+ }catch{console.error('export_failed');return privateJson({error:'Não foi possível exportar os dados. Tente novamente.'},{status:500})}}

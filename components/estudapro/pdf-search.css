@@ -1,0 +1,8 @@
+.pdf-search-panel{flex-shrink:0;padding:1px 10px;border-bottom:1px solid var(--border,#d8dde5);background:var(--card,#fff);color:var(--foreground,#182235);font-size:13px;max-height:36vh;overflow:auto}
+.pdf-search-panel form{display:flex;align-items:center;gap:2px;min-height:37px;max-width:800px}
+.pdf-search-panel input{flex:1;width:0;min-width:0;height:36px;min-height:36px;border:1px solid var(--border,#d8dde5);border-radius:12px;padding:4px 10px;background:transparent;color:inherit}
+.pdf-reader .pdf-search-panel .icon-button{width:36px;height:36px;min-width:36px;min-height:36px;padding:6px;border-radius:12px;flex-shrink:0}
+.pdf-search-panel .pdf-search-instruction{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.pdf-search-panel mark{background:#ffe36a;color:#222;border-radius:2px}
+.pdf-search-excerpt{margin:4px 0;overflow-wrap:anywhere}
+@media(any-pointer:coarse){.pdf-search-panel form{min-height:45px}.pdf-search-panel input{height:44px;min-height:44px}.pdf-reader .pdf-search-panel .icon-button{width:44px;height:44px;min-width:44px;min-height:44px}}

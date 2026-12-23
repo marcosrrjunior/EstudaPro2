@@ -1,0 +1,27 @@
+.study-artwork{width:112px;height:98px;flex-shrink:0;color:var(--section-solid,var(--primary));overflow:visible;pointer-events:none}
+.study-title-content{display:flex;align-items:center;gap:22px;min-width:0}.study-title-content>div{min-width:0}
+.app-shell.reader-app.bauhaus .nb>header>.study-artwork{float:right;margin:-6px 0 0 24px;width:130px;height:114px}
+.app-shell.reader-app.bauhaus .nb>header::before{content:'';display:table}.app-shell.reader-app.bauhaus .nb>header::after{clear:both}
+.empty>.study-artwork{display:block;width:148px;height:130px;margin:0 auto 12px}.empty:has(>.study-artwork)>.empty-icon{display:none}
+.study-art-object{transform-origin:80px 100px;animation:study-art-arrive .65s cubic-bezier(.2,.8,.2,1) both}
+.study-art-spark{transform-origin:80px 70px;animation:study-spark-arrive .8s ease-out both}
+@keyframes study-art-arrive{0%{opacity:0;transform:translateY(10px) rotate(-5deg) scale(.95)}65%{opacity:1;transform:translateY(-3px) rotate(2deg) scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes study-spark-arrive{0%,25%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+.app-shell.reader-app.bauhaus .pdf-folder-open>svg{transform-origin:50% 75%;transition:transform var(--menu-in,200ms) cubic-bezier(.2,.9,.3,1.3)}
+.app-shell.reader-app.bauhaus :is(.pdf-folder-card,.library-document-row){transition:background-color var(--menu-out,150ms) ease,box-shadow var(--menu-out,150ms) ease}
+.app-shell.reader-app.bauhaus [data-slot=button]{transition:transform var(--press,100ms) ease,box-shadow var(--menu-out,150ms) ease,background-color var(--menu-out,150ms) ease}
+.app-shell.reader-app.bauhaus [data-slot=button]:active:not(:disabled){transform:scale(.97)}
+.app-shell.reader-app.bauhaus .library-menu[open]>.library-menu-options{animation:study-menu-in var(--select,160ms) ease-out;transform-origin:top right}
+@keyframes study-menu-in{from{opacity:0;transform:translateY(-4px) scale(.97)}to{opacity:1;transform:none}}
+.app-shell.reader-app.bauhaus .flashcard-revealed{animation:study-answer-in var(--section-in,260ms) ease-out}
+@keyframes study-answer-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.app-shell.reader-app.bauhaus .toast{animation:study-menu-in var(--menu-in,200ms) ease-out;border-left:4px solid var(--section-solid)}
+@media(hover:hover) and (pointer:fine){
+ .app-shell.reader-app.bauhaus .pdf-folder-card:hover .pdf-folder-open>svg{transform:rotate(-8deg) translateY(-2px)}
+ .app-shell.reader-app.bauhaus .library-document-row:hover .library-file-symbol{transform:rotate(-3deg)}
+ .app-shell.reader-app.bauhaus .library-file-symbol{transition:transform var(--menu-in,200ms) ease}
+ .app-shell.reader-app.bauhaus [data-slot=button]:hover:not(:disabled){box-shadow:0 4px 12px #192d4d16}
+}
+@media(max-width:700px){.study-artwork{width:76px;height:68px}.study-title-content{gap:14px}.app-shell.reader-app.bauhaus .nb>header>.study-artwork{width:84px;height:76px;margin-left:14px}.empty>.study-artwork{width:120px;height:105px}}
+@media(max-width:400px){.study-title-content{gap:10px}.study-title-content>.study-artwork{width:58px;height:54px}}
+@media(prefers-reduced-motion:reduce){.study-art-object,.study-art-spark,.app-shell.reader-app.bauhaus :is(.toast,.flashcard-revealed,.library-menu-options){animation:none!important}.app-shell.reader-app.bauhaus :is([data-slot=button],.pdf-folder-open>svg,.library-file-symbol,.pdf-folder-card,.library-document-row){transition:none!important;transform:none!important}}

@@ -1,0 +1,1 @@
+ALTER TABLE `notebook_items` ADD `section` text DEFAULT '' NOT NULL;

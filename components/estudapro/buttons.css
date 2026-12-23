@@ -1,0 +1,72 @@
+.app-shell.reader-app.clean-interface[data-reader-theme=paper][data-library-view]{
+ /* Shared control metrics. Keep PDF content and the floating palette independent. */
+ :is(.library-explorer,.nb,.flashcards-page,dialog.modal) [data-slot=button]:not(.flashcard-rating button){
+  font:600 var(--ui-label)/1.35 var(--ui-font);min-inline-size:0;max-inline-size:100%;height:auto;flex-shrink:1;white-space:normal;overflow-wrap:anywhere;
+  min-height:var(--control);border-radius:var(--radius);gap:var(--gap);
+  padding-block:9px;text-align:center
+ }
+ .reader-topbar nav button[data-section]>svg,.library-file-symbol>svg{flex:none;width:var(--icon-lg);height:var(--icon-lg);padding:0;background:none}
+ :is(.library-menu>summary,.pdf-native-heading>button,.pdf-native-actions>button,.pdf-more-menu>summary,.pdf-tool-button)>svg{flex:none;width:var(--icon-md);height:var(--icon-md);stroke-width:var(--icon-stroke)}
+ @media(max-width:600px){.reader-topbar nav button[data-section]>svg{width:var(--icon-md);height:var(--icon-md)}}
+ :is(button,a,summary,select,textarea,input,[tabindex]):focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+ :is(.paper-toggle,.library-menu-options>a,.library-menu-options>button,.paper-extras button,.text-action){line-height:1.4;font-weight:550}
+ .paper-toggle:disabled{opacity:.6;cursor:default}
+ .paper-heading>[data-slot=button],.nb-controls>[data-slot=button],.fc-queue-bar>[data-slot=button]{background:var(--accent-ink);color:var(--on-accent);border:none;border-radius:var(--radius);min-height:var(--control);box-shadow:none;padding-inline:18px}
+ .paper-toggle,.paper-extras button,.paper-switch button,.paper-review-head button,.paper-bookmark{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--sheet);padding:0 13px;min-height:var(--control);border:1px solid var(--rule);border-radius:var(--radius);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+ .paper-toggle[aria-pressed=true],.paper-toggle[aria-expanded=true]{background:color-mix(in srgb,var(--accent-ink) 12%,var(--sheet));color:var(--accent-ink)}
+ /* Shared actions. Leave canvas controls, swatches and rating scales independent. */
+ :is(.library-explorer,.flashcards-page,.nb.ed,dialog.modal,.ep-prefs){
+  :is([data-slot=button],.icon-button,.paper-toggle,.library-menu-options button,.text-action){
+   font-family:var(--ui-font);gap:var(--gap);
+   >svg.lucide{width:var(--icon-md);height:var(--icon-md);stroke-width:var(--icon-stroke);flex:none}
+  }
+  [data-slot=button][data-variant=default]:enabled{background:var(--accent-ink);color:var(--on-accent);border-color:transparent}
+  [data-slot=button][data-variant=outline]:enabled{background:var(--sheet);color:var(--ink);border:1px solid var(--field-rule)}
+  [data-slot=button][data-variant=destructive]:enabled{background:var(--danger-fill);color:white}
+  [data-slot=button]:disabled{opacity:1;background:var(--canvas);color:var(--soft);border:1px dashed var(--field-rule)}
+  @media(hover:hover){
+   [data-slot=button][data-variant=default]:enabled:hover{background:color-mix(in srgb,var(--accent-ink) 89%,var(--ink))}
+   [data-slot=button][data-variant=outline]:enabled:hover{background:var(--hover-wash);border-color:var(--soft)}
+  }
+  @media(prefers-reduced-motion:reduce){[data-slot=button]{transition:none}}
+ }
+ :is(.paper-switch,.fc-queues,.nb-modes) button{font-family:var(--ui-font);font-size:var(--ui-label);min-height:var(--control);font-weight:550}
+ :is(.paper-switch,.fc-queues,.nb-modes) button[aria-pressed=true]{font-weight:650;background:var(--tint);color:var(--accent-ink)}
+ .paper-heading .button-row [data-slot=button]{padding-inline:12px}
+ .paper-heading .button-row [data-slot=button][data-variant=outline]:hover,.paper-toggle:hover,.paper-extras button:hover{background:color-mix(in srgb,var(--accent-ink) 8%,var(--sheet))}
+ :is(.library-explorer,.nb.ed,.flashcards-page,dialog.modal,.ep-prefs) [data-slot=button]:not(.flashcard-rating button){
+  box-shadow:none;letter-spacing:-.01em;align-items:center;justify-content:center;
+  &[data-size=sm],&[data-size=xs]{min-height:var(--control-small);padding-block:6px}
+  &[data-size=lg]{min-height:var(--control-large);padding-inline:var(--space-5)}
+  &[data-size^=icon]{width:var(--control);height:var(--control);padding:0;border-radius:50%}
+  &:is([data-variant=ghost],[data-variant=link]):enabled{background:transparent;border-color:transparent;color:var(--accent-ink)}
+  &[data-variant=secondary]:enabled{color:var(--accent-ink);background:var(--tint);border-color:transparent}
+  &:focus-visible{outline:2px solid var(--accent-ink);outline-offset:3px}
+ }
+ :is(.paper-heading,.nb-controls,.fc-queue-bar) [data-slot=button][data-variant=default]:enabled{min-height:var(--control-large)}
+ :is(.reader-topbar,.modal-head,.ed-top) :is(.icon-button,.sidebar-toggle,.ed-search-open,.ed-library-toggle){border-radius:50%;min-width:var(--control);padding:0;justify-content:center}
+ .reader-topbar nav button[data-section]>svg.study-icon{color:var(--section);stroke:currentColor}
+ .reader-topbar nav button[data-section][aria-current=page]>.study-icon{stroke-width:2.1}
+ .reader-topbar .reader-account .ep-settings-link[aria-current=page]{color:var(--accent-ink);background:var(--tint)}
+ .flashcard-tile{padding:var(--space-4);border-radius:var(--panel-radius)}
+ .flashcard-tile:focus-within,.library-document-row:focus-within{border-color:color-mix(in srgb,var(--accent-ink) 40%,var(--rule))}
+ .flashcard-review .flashcard-rating button{justify-items:center;align-content:center;gap:var(--unit);font-variant-numeric:tabular-nums}
+ .flashcard-review .flashcard-rating button:focus-visible{outline-offset:3px}
+ .nb.ed .ed-tag :is(.ed-favorite,.ed-select-mark){width:var(--control);min-height:var(--control);justify-content:center;padding:0;border-radius:50%}
+ .nb.ed .ed-tag .ed-tint{min-height:var(--control-small)}
+ .nb.ed .ed-top>.library-menu[open]{z-index:25}
+ @media(max-width:520px){
+  .flashcards-page .paper-heading .button-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .flashcards-page .paper-heading .button-row [data-slot=button]{padding-inline:8px}
+  .flashcard-review .flashcard-rating{gap:var(--unit)}
+ }
+ @media(any-pointer:coarse){
+  :is(.icon-button,.library-menu>summary,.paper-bookmark,.ed-tag button,.ep-prefs button,.library-menu-options :is(button,a),.flashcard-rating button,.nb-modes button){min-block-size:var(--control);min-inline-size:var(--control)}
+  .pdf-reader .pdf-minimal-pages :is(button,select){min-height:var(--control)}
+ }
+ .paper-switch button[aria-pressed=true],.nb-modes button[aria-pressed=true]{box-shadow:inset 0 0 0 1px color-mix(in srgb,currentColor 18%,transparent)}
+ @media(hover:hover){
+  :is(.paper-toggle,.text-action,[data-variant=ghost]):enabled:hover{background-color:var(--hover-wash)}
+  .pdf-folder-card[data-folder-tone]:not(:has([aria-current=page])):hover{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tone) 38%,transparent)}
+ }
+}

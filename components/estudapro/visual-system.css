@@ -1,0 +1,33 @@
+/* Shared chrome; document pages, ink and subject colors retain their own palette. */
+:where(.reader-app,.sign-in-page){--ui-font:system-ui,-apple-system,"Segoe UI",sans-serif;--ui-focus:#4379bd;--ui-panel-radius:16px}
+.reader-app.clean-interface,.sign-in-page{font-family:var(--ui-font)}
+.reader-app.clean-interface{--glass-surface:var(--card);--glass-border:var(--border);--glass-shadow:none;--glass-blur:none;--ring:var(--ui-focus);--primary-foreground:var(--bh-on-section)}
+.sign-in-page{--entry-bg:#f7f7f7;--entry-card:#fff;--entry-text:#242424;--entry-note:#626262;--entry-line:#dedede;background:var(--entry-bg);color:var(--entry-text)}
+.dark .sign-in-page{--entry-bg:#1b1b1b;--entry-card:#272727;--entry-text:#eee;--entry-note:#bababa;--entry-line:#454545}
+.sign-in-page .sign-in-card{background:var(--entry-card);color:var(--entry-text);border:1px solid var(--entry-line);border-radius:20px;box-shadow:none}
+.sign-in-page :is(.sign-in-brand,.sign-in-card h1){color:var(--entry-text);letter-spacing:-.035em}
+.sign-in-page :is(.sign-in-privacy,.sign-in-card p,.eyebrow){color:var(--entry-note)}
+.sign-in-page :is(.sign-in-icon,.brand-icon){background:transparent;color:var(--entry-text);box-shadow:none}
+.sign-in-page :is(.sign-in-button,[data-variant=default]){background:var(--entry-text);color:var(--entry-card);border-radius:24px;box-shadow:none;min-height:44px}
+.reader-app.clean-interface :is(.flashcard-tile,.flashcard-review,.flashcard-finished,.flashcard-compose-question,.flashcard-compose-answer,.nb-note-preview,.pdf-resume){
+ background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:var(--ui-panel-radius);box-shadow:none
+}
+.reader-app.clean-interface .flashcard-tile-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.reader-app.clean-interface :is(.flashcard-side-label,.flashcard-source,.nb-section-tag,.eyebrow){color:var(--muted);font-size:.8125rem;line-height:1.45;letter-spacing:.015em}
+.reader-app.clean-interface :is(.flashcard-answer,.flashcard-revealed,.pdf-banner-icon){background:var(--section-tint);color:var(--foreground);border-color:var(--border)}
+.reader-app.clean-interface :is(.modal-head,.panel-heading,.pdf-more-body,.pdf-context-tools,.pdf-annotation-list,.pdf-search-panel){background:var(--card);color:var(--foreground);border-color:var(--border);box-shadow:none}
+.reader-app.clean-interface :is(.library-menu-options,.pdf-more-body,.pdf-context-tools,.appearance-options){border:1px solid var(--border);border-radius:var(--ui-panel-radius);box-shadow:0 8px 24px #0002}
+.reader-app.clean-interface .nb article blockquote{line-height:1.65;margin-block:.75rem}
+.reader-app.clean-interface .nb article{border-inline-start-width:3px}
+.reader-app.clean-interface .pdf-resume{padding:18px;gap:14px}
+.reader-app.clean-interface .pdf-resume :is(h2,p){color:inherit}
+.reader-app.clean-interface .library-query>svg.study-icon{top:0;bottom:0;margin-block:auto}
+.reader-app.clean-interface .reader-topbar{margin:0;border-radius:0}
+.reader-app.clean-interface .text-action:not(.danger){color:var(--foreground);font-weight:550}
+.reader-app.clean-interface .flashcard-tile-top>span{overflow-wrap:anywhere}
+.reader-app.clean-interface :is(.flashcard-rating,.form-footer,.nb-tools){gap:8px}
+@media(max-width:600px){.reader-app.clean-interface .flashcards-summary>span{min-width:min(100%,140px)}.reader-app.clean-interface .pdf-resume{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.sign-in-page *{animation:none!important;transition:none!important}}
+.reader-app.clean-interface .study-next{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.reader-app.clean-interface .study-next h2{font-size:1.25rem;margin:0 0 4px}
+.reader-app.clean-interface .study-next p{font-size:.875rem;color:var(--muted);margin:0}

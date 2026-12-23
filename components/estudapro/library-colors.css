@@ -1,0 +1,91 @@
+/* Color supplements the persistent text labels and distinct icons. */
+.reader-app{--library-blue:#526b88;--library-violet:#796783;--library-teal:#526f63}
+.dark .reader-app{--library-blue:#adc1db;--library-violet:#c7b7d0;--library-teal:#b4cdbb}
+.reader-app [data-section=pdf]{--section-color:var(--library-blue)}
+.reader-app [data-section=flashcards]{--section-color:var(--library-violet)}
+.reader-app [data-section=notebooks]{--section-color:var(--library-teal)}
+.reader-app .reader-topbar nav button[data-section]{border:1px solid transparent;color:var(--section-color);background:color-mix(in srgb,var(--section-color) 5%,var(--card))}
+.reader-app .reader-topbar nav button[data-section]>svg{background:color-mix(in srgb,var(--section-color) 12%,var(--card));padding:6px;box-sizing:content-box;border-radius:9px}
+.reader-app .reader-topbar nav button[data-section][aria-current=page]{color:var(--section-color);border-color:color-mix(in srgb,var(--section-color) 35%,var(--border));background:color-mix(in srgb,var(--section-color) 12%,var(--card));box-shadow:inset 0 -3px var(--section-color)}
+.reader-app[data-library-view=pdf]{--library-section:var(--library-blue)}
+.reader-app[data-library-view=flashcards]{--library-section:var(--library-violet)}
+.reader-app[data-library-view=notebooks]{--library-section:var(--library-teal)}
+.reader-app .pdf-library-layout>.page-title,.reader-app[data-library-view=flashcards] .page-title,.reader-app .nb>header{border-inline-start:4px solid var(--library-section);padding-inline-start:16px}
+.reader-app .nb>header>small{color:var(--library-teal)}
+.reader-app [data-folder-tone=blue]{--folder-color:#526b88}
+.reader-app [data-folder-tone=violet]{--folder-color:#796783}
+.reader-app [data-folder-tone=teal]{--folder-color:#526f63}
+.reader-app [data-folder-tone=amber]{--folder-color:#826d4c}
+.reader-app [data-folder-tone=rose]{--folder-color:#875b6a}
+.reader-app [data-folder-tone=indigo]{--folder-color:#676d8a}
+.dark .reader-app [data-folder-tone=blue]{--folder-color:#adc1db}
+.dark .reader-app [data-folder-tone=violet]{--folder-color:#c7b7d0}
+.dark .reader-app [data-folder-tone=teal]{--folder-color:#b4cdbb}
+.dark .reader-app [data-folder-tone=amber]{--folder-color:#d7c59f}
+.dark .reader-app [data-folder-tone=rose]{--folder-color:#d7acb8}
+.dark .reader-app [data-folder-tone=indigo]{--folder-color:#b9bfd8}
+.reader-app .pdf-library-layout .pdf-folder-card[data-folder-tone]{border-inline-start:4px solid var(--folder-color);background:color-mix(in srgb,var(--folder-color) 6%,var(--card));border-top-color:color-mix(in srgb,var(--folder-color) 18%,var(--border));border-bottom-color:color-mix(in srgb,var(--folder-color) 18%,var(--border))}
+.reader-app .pdf-library-layout .pdf-folder-card[data-folder-tone]:hover{border-color:var(--folder-color)}
+.reader-app .pdf-library-layout .pdf-folder-card[data-folder-tone] .pdf-folder-open>svg{color:var(--folder-color);background:color-mix(in srgb,var(--folder-color) 13%,var(--card));padding:8px;border-radius:10px;box-sizing:content-box;width:23px;height:23px}
+.reader-app .pdf-folder-card .pdf-folder-open small{color:var(--folder-color);font-weight:550}
+.reader-app .pdf-folder-path[data-folder-tone]{border-inline-start:3px solid var(--folder-color);padding-inline-start:12px}
+.reader-app .library-file-symbol{color:#b43b39;background:#fff0ee}
+.dark .reader-app .library-file-symbol{color:#ffaaa4;background:#382323}
+.reader-app .library-subject-badge{display:inline-flex;align-items:center;gap:6px;background:var(--background);border:1px solid var(--border);padding:3px 8px;border-radius:7px;color:var(--foreground);font-size:13px}
+.reader-app .library-document-info>.library-folder-badge{display:inline-flex;align-items:center;gap:5px;color:var(--folder-color);background:color-mix(in srgb,var(--folder-color) 8%,var(--card));padding:3px 7px;border-radius:6px;font-size:12px;margin-top:6px}
+.reader-app .library-document-row>button{color:var(--library-blue);border-color:color-mix(in srgb,var(--library-blue) 30%,var(--border));background:color-mix(in srgb,var(--library-blue) 5%,var(--card))}
+.reader-app .library-list-heading h2 span{background:color-mix(in srgb,var(--library-blue) 12%,var(--card));color:var(--library-blue)}
+.reader-app .pdf-folder-navigation nav button[aria-current=page]{color:var(--library-blue);background:color-mix(in srgb,var(--library-blue) 10%,var(--card));border-color:color-mix(in srgb,var(--library-blue) 25%,var(--border))}
+@media(forced-colors:active){.reader-app .reader-topbar nav button[data-section][aria-current=page]{outline:2px solid Highlight}.reader-app .pdf-folder-card[data-folder-tone]{border:1px solid CanvasText}}
+/* Strong section identity, with neutral reading surfaces. */
+.reader-app[data-library-view=pdf]{--section-solid:#526b88;--section-tint:#eaf1ff}
+.reader-app[data-library-view=flashcards]{--section-solid:#875b6a;--section-tint:#f2eaff}
+.reader-app[data-library-view=notebooks]{--section-solid:#526f63;--section-tint:#e4f5ee}
+.dark .reader-app[data-library-view=pdf]{--section-tint:#172641}
+.dark .reader-app[data-library-view=flashcards]{--section-tint:#2d203f}
+.dark .reader-app[data-library-view=notebooks]{--section-tint:#15342c}
+.reader-app[data-library-view]{background:var(--section-tint)}
+.reader-app .reader-topbar{border-bottom:3px solid var(--section-solid)}
+.reader-app [data-section=pdf]{--section-fill:#526b88}
+.reader-app [data-section=flashcards]{--section-fill:#875b6a}
+.reader-app [data-section=notebooks]{--section-fill:#526f63}
+.reader-app .reader-topbar nav button[data-section][aria-current=page]{background:var(--section-fill);color:#fff;border-color:var(--section-fill);box-shadow:0 3px 10px #00000018}
+.reader-app .reader-topbar nav button[data-section][aria-current=page]>svg{background:#ffffff26;color:#fff}
+.reader-app .pdf-library-layout>.page-title,
+.reader-app .flashcards-page>.page-title,
+.reader-app .nb>header{background:var(--section-solid);color:#fff;border:0;border-radius:18px;padding:24px 28px;box-shadow:0 8px 22px #0000000c;margin-bottom:28px}
+.reader-app .pdf-library-layout>.page-title h1,
+.reader-app .flashcards-page>.page-title h1,
+.reader-app .nb>header h1{color:#fff}
+.reader-app .pdf-library-layout>.page-title p,
+.reader-app .flashcards-page>.page-title p,
+.reader-app .nb>header p,
+.reader-app .nb>header>small{color:#fff;opacity:1}
+.reader-app .pdf-library-layout>.page-title [data-slot=button],
+.reader-app .flashcards-page>.page-title [data-slot=button]{background:#fff;color:var(--section-solid);border:1px solid #fff;box-shadow:0 2px 8px #00000015}
+.reader-app .flashcards-summary{background:var(--section-solid);color:#fff;border:0;border-radius:14px;padding:18px 22px;gap:20px}
+.reader-app .flashcards-panel>.panel-heading{background:var(--section-tint);border-top:4px solid var(--section-solid);border-radius:14px 14px 0 0}
+.reader-app .flashcards-panel>.panel-heading h2{color:var(--library-violet)}
+.reader-app .nb>.nb-controls{background:var(--section-tint);border:1px solid color-mix(in srgb,var(--library-teal) 40%,var(--border));border-top:4px solid var(--section-solid);padding:18px;border-radius:14px}
+.reader-app .nb>.nb-controls [data-slot=button]{background:var(--section-solid);color:#fff;border-color:var(--section-solid)}
+.reader-app .library-list-heading{border-bottom:3px solid var(--section-solid);padding-bottom:12px}
+.reader-app .library-list-heading h2{color:var(--library-blue)}
+.reader-app .pdf-folder-navigation nav button[aria-current=page]{background:var(--section-solid);color:#fff;border-color:var(--section-solid)}
+.reader-app .library-document-row>button{background:#526b88;color:#fff;border-color:#526b88}
+.reader-app .pdf-library-layout .pdf-folder-card[data-folder-tone]{background:color-mix(in srgb,var(--folder-color) 14%,var(--card));border-inline-start-width:6px}
+.reader-app .pdf-library-layout .pdf-folder-card[data-folder-tone] .pdf-folder-open>svg{background:var(--folder-color);color:var(--card)}
+@media(max-width:600px){.reader-app .pdf-library-layout>.page-title,.reader-app .flashcards-page>.page-title,.reader-app .nb>header{padding:20px 18px;border-radius:14px}.reader-app .flashcards-summary{padding:16px;gap:12px}}
+@media(forced-colors:active){.reader-app .reader-topbar nav button[data-section][aria-current=page]{outline:2px solid Highlight}.reader-app .library-document-row>button{border:1px solid ButtonText}}
+/* The entire application header follows the active section. */
+.app-shell.reader-app[data-library-view] .topbar.reader-topbar{background:var(--section-solid);background-image:none;color:#fff;border:1px solid var(--section-solid);backdrop-filter:none;-webkit-backdrop-filter:none}
+.app-shell.reader-app .reader-topbar .reader-brand,.app-shell.reader-app .reader-topbar .reader-brand span{color:#fff}
+.app-shell.reader-app .reader-topbar nav button[data-section]{background:transparent;color:#fff;border-color:transparent;box-shadow:none}
+.app-shell.reader-app .reader-topbar nav button[data-section]>svg{background:#ffffff20;color:#fff}
+.app-shell.reader-app .reader-topbar nav button[data-section]:hover{background:#ffffff20;color:#fff}
+.app-shell.reader-app .reader-topbar nav button[data-section][aria-current=page]{background:#fff;color:var(--section-solid);border-color:#fff;box-shadow:0 2px 8px #00000015}
+.app-shell.reader-app .reader-topbar nav button[data-section][aria-current=page]>svg{background:color-mix(in srgb,var(--section-solid) 12%,#fff);color:var(--section-solid)}
+.app-shell.reader-app .reader-topbar .reader-account>.icon-button,.app-shell.reader-app .reader-topbar .reader-appearance>summary{color:#fff;background:transparent;border-color:#ffffff55}
+.app-shell.reader-app .reader-topbar .reader-account>.icon-button:hover,.app-shell.reader-app .reader-topbar .reader-appearance>summary:hover{background:#ffffff20}
+.app-shell.reader-app .reader-topbar .reader-appearance label{color:var(--foreground);background:var(--card)}
+.app-shell.reader-app .reader-topbar :is(button,a,summary):focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(forced-colors:active){.app-shell.reader-app .reader-topbar nav button[data-section][aria-current=page]{outline:2px solid Highlight}}

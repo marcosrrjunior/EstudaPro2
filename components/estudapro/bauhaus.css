@@ -1,0 +1,73 @@
+/* Contemporary Bauhaus: expressive color, soft geometry and quiet surfaces. */
+.app-shell.reader-app.bauhaus{--background:#f5f7fb;--foreground:#202631;--card:#ffffff;--border:#dce2eb;--input:#dce2eb;--muted:#606b7d;--muted-foreground:#606b7d;--primary:#526b88;--accent:#e8edf3;--destructive:#bd2924;--library-blue:#526b88;--library-violet:#875b6a;--library-teal:#526f63;--bh-ink:#191919;--bh-yellow:#b7a27b;--bh-red:#a97779;--bh-blue:#526b88;font-family:Inter,'Segoe UI',Arial,sans-serif;background:var(--background);font-size:16px}
+.dark .app-shell.reader-app.bauhaus{--background:#151a23;--foreground:#f6f4ea;--card:#202733;--border:#424a59;--input:#424a59;--muted:#c1c0b9;--muted-foreground:#c1c0b9;--primary:#adc1db;--accent:#303b54;--library-blue:#adc1db;--library-violet:#d7acb8;--library-teal:#b4cdbb;--bh-ink:#f6f4ea}
+.app-shell.reader-app.bauhaus[data-library-view=pdf]{--section-solid:#526b88;--section-tint:#e8edf3;--bh-on-section:#fff}
+.app-shell.reader-app.bauhaus[data-library-view=flashcards]{--section-solid:#875b6a;--section-tint:#f1e7eb;--bh-on-section:#fff}
+.app-shell.reader-app.bauhaus[data-library-view=notebooks]{--section-solid:#526f63;--section-tint:#e8efea;--bh-on-section:#fff}
+.dark .app-shell.reader-app.bauhaus[data-library-view=pdf]{--section-tint:#263140}
+.dark .app-shell.reader-app.bauhaus[data-library-view=flashcards]{--section-tint:#3b2d34}
+.dark .app-shell.reader-app.bauhaus[data-library-view=notebooks]{--section-tint:#29372f}
+.app-shell.reader-app.bauhaus .reader-topbar{margin:0;top:0;border-radius:12px;border:0;border-bottom:1px solid #ffffff26;background:var(--section-solid);color:var(--bh-on-section);padding:8px 28px;box-shadow:none;backdrop-filter:none;min-height:64px}
+.app-shell.reader-app.bauhaus .reader-topbar .reader-brand{color:var(--bh-on-section);font-size:23px;font-weight:750;letter-spacing:-.7px}
+.app-shell.reader-app.bauhaus .reader-topbar nav button[data-section],.app-shell.reader-app.bauhaus .reader-topbar .reader-account>.icon-button,.app-shell.reader-app.bauhaus .reader-topbar .reader-appearance>summary{color:var(--bh-on-section);border-radius:12px;background:transparent;box-shadow:none}
+.app-shell.reader-app.bauhaus .reader-topbar nav button[data-section]{border:1px solid transparent;text-transform:none;font-size:14px;font-weight:650;letter-spacing:0;padding:8px 14px}
+.app-shell.reader-app.bauhaus .reader-topbar nav button[data-section]>svg{border-radius:12px;background:none;color:inherit;padding:2px}
+.app-shell.reader-app.bauhaus .reader-topbar nav button[data-section][aria-current=page]{background:var(--card);color:var(--foreground);border:1px solid var(--border);box-shadow:0 2px 8px #00000014}
+.app-shell.reader-app.bauhaus .reader-topbar nav button[data-section][aria-current=page]>svg{background:none;color:inherit}
+.app-shell.reader-app.bauhaus .reader-topbar :is(button,a,summary):focus-visible{outline:3px solid var(--bh-on-section);outline-offset:4px}
+.app-shell.reader-app.bauhaus .main-content{padding-top:32px}
+.app-shell.reader-app.bauhaus :is(h1,h2,h3){font-family:Inter,'Segoe UI',Arial,sans-serif;font-weight:700;letter-spacing:-.025em}
+.app-shell.reader-app.bauhaus .pdf-library-layout>.page-title,.app-shell.reader-app.bauhaus .flashcards-page>.page-title,.app-shell.reader-app.bauhaus .nb>header{position:relative;isolation:isolate;overflow:hidden;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-left:5px solid var(--section-solid);border-radius:12px;box-shadow:0 6px 22px #192d4d08;padding:28px 30px;margin-bottom:36px;min-height:132px}
+.app-shell.reader-app.bauhaus .pdf-library-layout>.page-title h1,.app-shell.reader-app.bauhaus .flashcards-page>.page-title h1,.app-shell.reader-app.bauhaus .nb>header h1{color:var(--foreground);font-size:clamp(28px,2.6vw,38px);line-height:1.05;margin-bottom:12px}
+.app-shell.reader-app.bauhaus .pdf-library-layout>.page-title p,.app-shell.reader-app.bauhaus .flashcards-page>.page-title p,.app-shell.reader-app.bauhaus .nb>header p,.app-shell.reader-app.bauhaus .nb>header>small{color:var(--muted);font-size:15px;line-height:1.6}
+.app-shell.reader-app.bauhaus :is(.page-title,.nb>header)::after{content:'';position:absolute;z-index:-1;right:-24px;top:-42px;width:180px;height:180px;border:22px solid var(--section-solid);border-radius:50%;opacity:.08;pointer-events:none}
+.app-shell.reader-app.bauhaus [data-slot=button]{border-radius:12px;box-shadow:none;background-image:none;backdrop-filter:none;font-weight:700;min-height:44px;border:1px solid var(--border);transition:background-color var(--press,100ms),color var(--press,100ms)}
+.app-shell.reader-app.bauhaus [data-slot=button][data-variant=default],.app-shell.reader-app.bauhaus .library-document-row>button{background:var(--section-solid);color:var(--bh-on-section);border:1px solid var(--border);box-shadow:0 3px 8px #192d4d10}
+.app-shell.reader-app.bauhaus :is(.pdf-library-layout,.flashcards-page)>.page-title [data-slot=button]{background:var(--section-solid);color:var(--bh-on-section);border:1px solid var(--border);box-shadow:0 3px 8px #192d4d10}
+.app-shell.reader-app.bauhaus :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){border-radius:12px;border-color:var(--border);color:var(--foreground);background-color:var(--card);box-shadow:none}
+.app-shell.reader-app.bauhaus :is(.panel,.flashcard-item,.nb article,.nb-empty,.flashcards-summary,.nb>.nb-controls,.library-document-list,.modal,.library-menu-options,.reader-appearance label){border-radius:12px;border:1px solid var(--border);box-shadow:none;background:var(--card);backdrop-filter:none}
+.app-shell.reader-app.bauhaus .flashcards-summary{background:transparent;color:var(--foreground);border:0;padding:0;gap:14px}
+.app-shell.reader-app.bauhaus .flashcards-summary>span{background:var(--card);color:var(--foreground);border:1px solid var(--border);border-top:4px solid var(--section-solid);font-size:14px;line-height:1.5;padding:16px 20px}
+.app-shell.reader-app.bauhaus .flashcards-summary>span>strong{color:var(--foreground);font-size:28px;line-height:1.2;margin-bottom:8px}
+.app-shell.reader-app.bauhaus .flashcards-panel>.panel-heading{border-radius:12px;border-top:3px solid var(--section-solid)}
+.app-shell.reader-app.bauhaus .nb>.nb-controls{border-top:3px solid var(--section-solid);background:var(--section-tint)}
+.app-shell.reader-app.bauhaus .nb>.nb-controls [data-slot=button]{background:var(--section-solid);color:var(--bh-on-section)}
+.app-shell.reader-app.bauhaus .library-document-tools .search-field{border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.app-shell.reader-app.bauhaus .library-document-tools .search-field input{border:0}
+.app-shell.reader-app.bauhaus .library-document-row,.app-shell.reader-app.bauhaus .library-document-row:first-child,.app-shell.reader-app.bauhaus .library-document-row:last-child{border-radius:12px}
+.app-shell.reader-app.bauhaus .library-document-row+.library-document-row{border-top:1px solid var(--border)}
+.app-shell.reader-app.bauhaus .library-file-symbol{background:var(--bh-red);color:#fff;border-radius:12px;border:0}
+.app-shell.reader-app.bauhaus .library-subject-badge,.app-shell.reader-app.bauhaus .library-folder-badge,.app-shell.reader-app.bauhaus .library-list-heading h2 span{border-radius:12px}
+.app-shell.reader-app.bauhaus .library-list-heading{border-bottom:1px solid #ffffff26}
+.app-shell.reader-app.bauhaus .library-list-heading h2{color:var(--foreground)}
+.app-shell.reader-app.bauhaus .pdf-folder-navigation nav button{border-radius:12px;border:1px solid transparent;font-weight:700}
+.app-shell.reader-app.bauhaus .pdf-folder-navigation nav button[aria-current=page]{border-color:var(--bh-ink);background:var(--section-solid);color:var(--bh-on-section)}
+.app-shell.reader-app.bauhaus .pdf-library-layout .pdf-folder-card[data-folder-tone]{border:1px solid var(--border);border-left:4px solid var(--section-solid);border-radius:12px;background:var(--card);box-shadow:none}
+.app-shell.reader-app.bauhaus .pdf-library-layout .pdf-folder-card:is([data-folder-tone=rose],[data-folder-tone=violet]){border-left-color:var(--bh-red)}
+.app-shell.reader-app.bauhaus .pdf-library-layout .pdf-folder-card:is([data-folder-tone=teal],[data-folder-tone=amber]){border-left-color:var(--bh-yellow)}
+.app-shell.reader-app.bauhaus .pdf-library-layout .pdf-folder-card .pdf-folder-open>svg{border-radius:50%;background:var(--bh-yellow);color:#191919;padding:8px}
+.app-shell.reader-app.bauhaus .pdf-folder-open strong{font-weight:700}.app-shell.reader-app.bauhaus .pdf-folder-open small{color:var(--muted)}
+.app-shell.reader-app.bauhaus .library-menu>summary,.app-shell.reader-app.bauhaus .library-menu-options>*{border-radius:12px}
+.app-shell.reader-app.bauhaus .library-menu-options{box-shadow:0 12px 32px #192d4d24}
+.app-shell.reader-app.bauhaus .pdf-reader.pdf-reader-clean .pdf-native-heading,.app-shell.reader-app.bauhaus .pdf-reader.pdf-reader-clean .pdf-annotation-tools{background:var(--card);border-radius:12px;border-bottom:1px solid var(--border);box-shadow:none;backdrop-filter:none}
+.app-shell.reader-app.bauhaus .pdf-reader.pdf-reader-clean{background:var(--background)}
+.app-shell.reader-app.bauhaus .reader-footer{border-top:1px solid var(--border);padding-top:16px;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.sign-in-page{background:#f5f7fb;color:#191919;font-family:Arial,sans-serif}.sign-in-page .sign-in-card{background:#fff;border:1px solid #dce2eb;border-radius:12px;box-shadow:0 18px 60px #526b8812}.sign-in-page h1{font-weight:750;letter-spacing:-.05em}.sign-in-page .sign-in-button{background:#526b88;color:#fff;border-radius:12px;border:1px solid #526b88}.sign-in-page .sign-in-icon{border-radius:50%;background:#b7a27b;color:#191919}
+@media(max-width:700px){.app-shell.reader-app.bauhaus .reader-topbar{padding:8px 12px}.app-shell.reader-app.bauhaus .reader-topbar nav button[data-section]{padding:8px;font-size:12px}.app-shell.reader-app.bauhaus .pdf-library-layout>.page-title,.app-shell.reader-app.bauhaus .flashcards-page>.page-title,.app-shell.reader-app.bauhaus .nb>header{padding:22px 18px;border-left-width:4px;min-height:120px}.app-shell.reader-app.bauhaus .main-content{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){.app-shell.reader-app.bauhaus [data-slot=button]{transition:none}}
+@media(forced-colors:active){.app-shell.reader-app.bauhaus .reader-topbar nav button[aria-current=page]{outline:3px solid Highlight}}
+
+/* Rounded surfaces, but contiguous document rows and a full-width section bar. */
+.app-shell.reader-app.bauhaus .reader-topbar{border-radius:0}
+.app-shell.reader-app.bauhaus :is(.pdf-library-layout,.flashcards-page)>.page-title,.app-shell.reader-app.bauhaus .nb>header{border-radius:20px}
+.app-shell.reader-app.bauhaus .library-document-row{border-radius:0}
+.app-shell.reader-app.bauhaus .library-document-row:first-child{border-radius:12px 12px 0 0}
+.app-shell.reader-app.bauhaus .library-document-row:last-child{border-radius:0 0 12px 12px}
+.app-shell.reader-app.bauhaus .library-document-row:only-child{border-radius:12px}
+.app-shell.reader-app.bauhaus .library-list-heading{border-bottom:1px solid var(--border)}
+.app-shell.reader-app.bauhaus .reader-topbar nav button[data-section]{border-radius:10px}
+.app-shell.reader-app.bauhaus .reader-topbar nav button[data-section][aria-current=page]{border-color:transparent}
+.app-shell.reader-app.bauhaus .library-menu-options>*{border-radius:8px}
+.app-shell.reader-app.bauhaus .pdf-library-layout .pdf-folder-card[data-folder-tone]{transition:box-shadow var(--menu-out,150ms) ease,border-color var(--menu-out,150ms) ease}
+@media(hover:hover) and (pointer:fine){.app-shell.reader-app.bauhaus .pdf-library-layout .pdf-folder-card[data-folder-tone]:hover{box-shadow:0 5px 18px #162b4c12;border-top-color:var(--library-blue);border-right-color:var(--library-blue);border-bottom-color:var(--library-blue)}}
+@media(prefers-reduced-motion:reduce){.app-shell.reader-app.bauhaus .pdf-library-layout .pdf-folder-card[data-folder-tone]{transition:none}}

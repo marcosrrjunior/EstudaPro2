@@ -1,0 +1,39 @@
+.app-shell.reader-app.clean-interface[data-reader-theme=paper][data-library-view=notebooks] .nb.ed, .app-shell .pdf-reader .study-dock .side-book {
+ .nb-practice{max-width:780px;margin:0 auto 24px;scroll-margin-top:12px;container:practice / inline-size}
+ .nb-practice :is(.practice-head,nav){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font:600 14px system-ui;font-variant-numeric:tabular-nums}
+ .practice-head small{margin-left:auto}
+ .nb-practice button{min-height:44px;border:0;background:transparent;border-radius:14px;cursor:pointer;padding:10px 14px;display:inline-flex;justify-content:center;gap:7px;align-items:center;font:550 14px system-ui;color:var(--ink);box-shadow:none}
+ .nb-practice button:hover{background:color-mix(in srgb,var(--teal) 9%,var(--sheet))}
+ .nb-practice button:disabled{opacity:.5;cursor:default}
+ .nb-practice small{font:500 13px/1.5 system-ui;color:var(--soft);overflow-wrap:anywhere}
+ .nb-practice progress{width:100%;height:5px;display:block;accent-color:var(--teal);border:0;border-radius:4px;background:var(--rule);overflow:hidden}
+ .nb-practice progress::-webkit-progress-bar{background:transparent}
+ .nb-practice progress::-webkit-progress-value{background:var(--teal);transition:width var(--select,160ms) ease}
+ .practice-card{background:var(--sheet);border:1px solid var(--rule);border-radius:22px;text-align:center;padding:clamp(16px,4cqw,40px);margin:16px 0;overflow-wrap:anywhere}
+ .practice-card h2{font:600 clamp(21px,4cqw,30px)/1.45 var(--book);text-wrap:pretty;white-space:pre-wrap;color:var(--ink);margin:22px auto 30px}
+ .nb-practice .primary{background:var(--teal);color:var(--on-accent);padding:14px 25px;border-radius:24px}
+ .practice-answer{border-top:1px solid var(--rule);text-align:left;padding:20px 0}
+ .practice-answer small{color:var(--teal);font-weight:650}
+ .practice-answer p,.practice-card blockquote{font:normal 20px/1.6 var(--book);white-space:pre-wrap;color:var(--ink);margin:6px 0}
+ .practice-card details{padding:14px 0;text-align:left}
+ .practice-card summary{color:var(--teal);cursor:pointer;padding:10px 0;font-size:14px}
+ .practice-grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}
+ .nb-practice .practice-grades button{flex-direction:column;gap:3px;min-height:72px;padding:8px 3px;background:color-mix(in srgb,var(--tone) 10%,var(--sheet));border:1px solid color-mix(in srgb,var(--tone) 27%,transparent)}
+ .practice-grades button:hover{outline:2px solid var(--tone)}
+ .practice-grades button:nth-child(1){--tone:#df4f61}
+ .practice-grades button:nth-child(2){--tone:#ea941c}
+ .practice-grades button:nth-child(3){--tone:#3776e2}
+ .practice-grades button:nth-child(4){--tone:#14aa85}
+ @container practice (max-width:510px){
+  .practice-grades{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nb-practice nav button{padding-inline:6px;font-size:13px}
+  .practice-head small{order:3;width:100%;margin-bottom:7px}
+ }
+ @container edbody (max-width:640px){.nb-copy-bar button span{display:none}.nb-copy-bar button{padding-inline:5px}}
+ @container edbody (max-width:310px){.nb-copy-bar{flex-wrap:wrap}.nb-copy-bar>span{flex-basis:100%;text-align:center;border:0}}
+ @media(prefers-reduced-motion:no-preference){.practice-card,.practice-answer{animation:paper-enter var(--select,160ms) ease both}}
+}
+@media print{
+ .app-shell[data-library-view=notebooks]:has(.nb-practice) :is(.reader-topbar,.reader-footer,.ed-top,.ed-shelf,.practice-head,.practice-grades,nav,progress,button,summary){display:none!important}
+ .nb-practice,.practice-card{break-inside:auto}
+}

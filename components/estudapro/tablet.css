@@ -1,0 +1,39 @@
+/* CSS viewport pixels, not the panel's physical 2000 × 1200 pixels. */
+@media screen and (any-pointer:coarse) {
+  .app-shell :is(.icon-button,.text-action,[data-slot=button],.nav-item){min-height:44px}
+  .app-shell .icon-button{min-width:44px}
+  .app-shell select{min-height:44px;font-size:14px}
+  .app-shell .pdf-reader .pdf-annotation-tools .pdf-tool-button{width:44px;height:44px}
+  .app-shell .pdf-reader .pdf-color{width:44px;height:44px}
+  .app-shell .pdf-reader .pdf-brush-width select{max-width:225px;min-height:44px}
+  .app-shell .pdf-reader .pdf-page-controls input{min-height:44px;font-size:16px}
+  .app-shell .pdf-reader .pdf-go{min-height:44px;min-width:44px}
+  .app-shell .pdf-reader .pdf-controls{gap:8px}
+  .app-shell .pdf-reader .pdf-annotation-tools{gap:8px 12px}
+  .app-shell .pdf-reader .pdf-continuous{overscroll-behavior:contain}
+  .app-shell .pdf-reader-heading .button-row{flex-wrap:wrap}
+  .app-shell .pdf-reader .pdf-tool-hint{font-size:12px}
+  .modal{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  .modal .field :is(input,textarea){font-size:16px}
+  .app-shell .pdf-reader.pdf-reader-expanded{display:flex;flex-direction:column;height:100dvh;
+    padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  .app-shell .pdf-reader.pdf-reader-expanded>.pdf-continuous{height:auto;min-height:180px;flex:1 0 180px}
+  .app-shell .pdf-reader.pdf-reader-expanded>:not(.pdf-continuous){flex-shrink:0}
+  .app-shell .pdf-reader.pdf-reader-expanded .pdf-annotation-list{max-height:35dvh;overflow:auto}
+
+}
+@media screen and (any-pointer:coarse) and (min-width:761px) and (max-width:1366px){
+  .app-shell .sidebar{transform:translateX(-100%);visibility:hidden;width:260px;transition:transform var(--menu-in,200ms)}
+  .app-shell .sidebar.mobile-open{transform:translateX(0);visibility:visible}
+  .app-shell .app-content{margin-left:0}
+  .app-shell .mobile-menu,.app-shell .mobile-close{display:inline-flex}
+  .app-shell .mobile-close{position:absolute;top:8px;right:4px}
+  .app-shell .mobile-backdrop{display:block;position:fixed;inset:0;background:#13213f80;z-index:29;border:0}
+  .app-shell .topbar{height:60px;padding-inline:20px}
+  .app-shell .main-content{padding:18px 20px}
+}
+@media screen and (any-pointer:coarse) and (orientation:landscape){
+  .app-shell .pdf-reader .pdf-stage{padding:12px;min-height:300px;height:72dvh}
+  .app-shell .pdf-reader-heading h1{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.app-shell .sidebar{transition:none}}

@@ -1,0 +1,25 @@
+/* Reserve a stable footprint; the shapes mount only for waits over 200 ms. */
+.ep-loading{
+ --ghost:color-mix(in srgb,var(--ink,currentColor) 9%,transparent);
+ width:100%;min-width:0;min-height:140px;box-sizing:border-box;
+ display:grid;align-content:start;gap:12px;pointer-events:none
+}
+.ep-loading .ep-shapes{display:grid;gap:14px;padding:18px;min-width:0}
+.ep-loading .ep-shapes i{display:block;background:var(--ghost);border-radius:6px;height:12px}
+.ep-loading .ep-shapes>i:first-child{width:42%;height:20px;margin-bottom:10px}
+.ep-loading .ep-shapes>i:last-child{width:68%}
+.ep-loading[data-area=pdf] .ep-folder-shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.ep-loading[data-area=pdf] .ep-shapes i{height:48px;border-radius:12px;width:100%}
+.ep-loading[data-area=pdf] .ep-folder-shapes i{height:78px}
+.ep-loading[data-area=notebooks] .ep-shapes{width:min(100%,68ch);margin:24px auto}
+.ep-loading[data-area=flashcards] .ep-shapes{margin:16px auto;width:min(100%,740px);border:1px solid var(--ghost);border-radius:18px;min-height:clamp(200px,40dvh,380px);align-content:center;justify-items:center}
+.ep-loading[data-area=flashcards] .ep-shapes i{width:75%}
+.ep-loading[data-area=page]{width:min(100%,840px);margin:0 auto;min-height:0;height:100%;overflow:hidden;align-content:center;position:relative}
+.ep-loading[data-area=page] .ep-shapes{background:var(--sheet,#fff);padding:10%;min-height:55dvh;align-content:start}
+.pdf-page-placeholder .ep-loading[data-area=page]{--ghost:#edf0f4;align-content:stretch;max-width:none}
+.pdf-page-placeholder .ep-loading .ep-shapes{min-height:0;background:white}
+.ep-loading small{position:absolute;bottom:12px;justify-self:center;color:var(--soft);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ .ep-loading .ep-shapes{animation:ep-shapes-in 140ms ease-out}
+}
+@keyframes ep-shapes-in{from{opacity:0}to{opacity:1}}

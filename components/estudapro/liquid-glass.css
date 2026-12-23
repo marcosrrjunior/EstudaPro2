@@ -1,0 +1,113 @@
+/* Content stays opaque; only navigation surfaces use a small, static blur. */
+.app-shell{
+ --glass-surface:#f5f8fe;--glass-border:#d9e3f1;--glass-blur:none;
+ --glass-shadow:0 5px 20px #243f7210,inset 0 1px 0 #ffffff;
+ --surface-radius:22px;
+ background:radial-gradient(ellipse at 5% 0%,#dceaff 0,transparent 42%),radial-gradient(ellipse at 100% 5%,#eeeaff 0,transparent 35%),var(--background);
+}
+.dark .app-shell{
+ --glass-surface:#1b293e;--glass-border:#39485e;
+ --glass-shadow:0 5px 20px #0003,inset 0 1px 0 #ffffff12;
+ background:radial-gradient(ellipse at 5% 0%,#1b3152 0,transparent 42%),var(--background);
+}
+@supports (backdrop-filter:blur(10px)){
+ .app-shell{--glass-surface:rgba(249,252,255,.88);--glass-blur:blur(10px)}
+ .dark .app-shell{--glass-surface:rgba(27,41,62,.94)}
+}
+.app-shell .sidebar,.app-shell .topbar,.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools{
+ background:var(--glass-surface);border:1px solid var(--glass-border);
+ box-shadow:var(--glass-shadow);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+}
+.app-shell .sidebar{inset:12px auto 12px 12px;width:236px;border-radius:26px;padding:22px 12px 16px}
+.app-shell .brand{padding-inline:6px;margin-bottom:18px}
+.app-shell .brand-icon{border-radius:13px;box-shadow:0 4px 12px #255dce24}
+.app-shell .nav-item{border-radius:14px;color:var(--foreground);margin-block:3px}
+.app-shell .nav-item.active[data-function]{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fn-ink) 12%,transparent)}
+.app-shell .nav-item.active[data-function]::before{display:none}
+.app-shell .workspace-label.section{margin-top:16px}
+.app-shell .weekly-card{border-radius:17px;background:var(--card)}
+.app-shell .topbar{top:8px;margin:8px 20px 0;border-radius:20px;padding-inline:16px}
+.app-shell .global-search{background:var(--card);border-radius:14px}
+.app-shell .topbar .icon-button{border-radius:50%}
+.app-shell .main-content{padding-top:22px}
+.app-shell :is(.panel,.stat,.exam-card,.subject-card,.pdf-document-card,.today-study-card){border-radius:22px;background:var(--card);box-shadow:0 4px 18px #25466d08;border-color:var(--border)}
+.app-shell .page-intro h1{font-weight:750;letter-spacing:-.035em}
+.app-shell .stat>strong{letter-spacing:-.045em;font-weight:720}
+.app-shell .stat-icon{border-radius:16px;width:44px;height:44px}
+.app-shell [data-slot=button]{border-radius:13px}
+.app-shell .filters{border-radius:17px}
+.app-shell .modal{border-radius:24px;background:var(--card);box-shadow:0 24px 80px #13213f30}
+.app-shell .modal::backdrop{background:#14243b66;backdrop-filter:none}
+.app-shell .appearance-option{display:flex;align-items:center;gap:14px;min-height:64px;cursor:pointer;padding:12px 0}
+.app-shell .appearance-option input{width:22px;height:22px;flex-shrink:0;accent-color:var(--primary)}
+.app-shell .appearance-option strong,.app-shell .appearance-option small{display:block}
+.app-shell .appearance-option small{font-size:13px;color:var(--muted);margin-top:4px}
+/* Reader chrome: rounded controls, no blur on canvas or PDF text layer. */
+.app-shell .pdf-reader.pdf-reader-native{background:var(--background);border-radius:22px}
+.app-shell .pdf-reader.pdf-reader-native.pdf-reader-expanded{border-radius:0}
+.app-shell .pdf-reader-native .pdf-native-heading{background:transparent;border-bottom:0;padding:6px 12px}
+.app-shell .pdf-reader-native .pdf-native-heading h1{font-size:18px}
+.app-shell .pdf-native-heading .icon-button{border-radius:16px;background:var(--card);border:1px solid var(--border);box-shadow:0 2px 8px #25466d08}
+.app-shell .pdf-native-heading .function-action{background:var(--accent)}
+.app-shell .pdf-reader-native .pdf-reading-timer{border-radius:18px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools{
+ width:max-content;max-width:calc(100% - 24px);margin:4px auto 6px;
+ border-radius:24px;min-height:56px;padding:5px 10px;gap:10px;
+ color:var(--foreground);scrollbar-color:var(--muted) transparent;
+}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button{color:var(--foreground);border-radius:14px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button[data-tool=select]{color:var(--fn-content-ink)}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button:is([data-tool=text],[data-tool=ink],[data-tool=line]){color:var(--fn-analysis-ink)}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button[data-tool=highlight]{color:var(--fn-planning-ink)}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button:is([aria-pressed=true],[aria-expanded=true]){color:var(--foreground);background:var(--accent);box-shadow:inset 0 -3px currentColor;border-color:transparent}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button[data-tool=highlight][aria-pressed=true]{background:#fef3c7;color:#854d0e}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools :is(.pdf-color-picker,.pdf-width-presets,.pdf-history-controls){border-color:var(--border);padding-left:8px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-color{border-color:var(--glass-surface)}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-color[aria-pressed=true]{border-color:var(--border);outline-color:var(--foreground)}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools button:focus-visible{outline-color:var(--ring)}
+.app-shell .pdf-reader.pdf-reader-native .pdf-stage{background:var(--background);padding-inline:12px}
+.app-shell .pdf-reader.pdf-reader-native>.pdf-controls{background:var(--card);border-radius:18px 18px 0 0;border-top:1px solid var(--border)}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-list{background:var(--card)}
+/* Explicit and OS-level preferences both use solid surfaces and zero blur. */
+.app-shell[data-reduce-transparency=true]{--glass-surface:var(--card);--glass-blur:none;background:var(--background)}
+@media(prefers-reduced-transparency:reduce),(forced-colors:active){
+ .app-shell{--glass-surface:var(--card);--glass-blur:none;background:var(--background)}
+}
+@media(prefers-reduced-motion:reduce){.app-shell *{scroll-behavior:auto!important}}
+@media(max-width:760px){
+ .app-shell .sidebar{left:0;top:0;bottom:0;width:260px;border-radius:0 24px 24px 0}
+ .app-shell .topbar{margin:6px 8px 0;top:6px;padding-inline:10px;border-radius:18px}
+ .app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools{max-width:calc(100% - 12px);border-radius:18px;margin-block:3px}
+ .app-shell .pdf-reader-native .pdf-native-heading h1{font-size:16px}
+}
+@media(any-pointer:coarse) and (min-width:761px) and (max-width:1366px){
+ .app-shell .sidebar{left:0;top:0;bottom:0;width:260px;border-radius:0 24px 24px 0}
+}
+/* Avoid a blurred full-height drawer on touch hardware. */
+@media(any-pointer:coarse){.app-shell .sidebar{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(forced-colors:active){
+ .app-shell .nav-item.active[data-function]{outline:2px solid Highlight}
+ .app-shell .sidebar,.app-shell .topbar{box-shadow:none}
+}
+@media(min-width:761px){.app-shell .app-content{margin-left:260px}}
+@media(any-pointer:coarse) and (min-width:761px) and (max-width:1366px){.app-shell .app-content{margin-left:0}}
+/* Compact reader bars; coarse pointers retain 44px touch targets. */
+.app-shell .pdf-reader.pdf-reader-native .pdf-native-heading{min-height:40px;padding:1px 10px;row-gap:2px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-native-heading h1{font-size:16px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-native-heading .icon-button{width:36px;height:36px;min-width:36px;min-height:36px;border-radius:12px;padding:6px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-reading-clock{min-height:36px;padding-block:1px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-reading-timer{border-radius:13px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools{min-height:40px;padding:1px 8px;margin-block:2px;border-radius:18px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button,
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-color{width:36px;height:36px;min-width:36px;min-height:36px;flex-basis:36px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-color{border-width:6px}
+.app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-apply-selection{width:auto;flex-basis:auto}
+@media(any-pointer:coarse){
+ .app-shell .pdf-reader.pdf-reader-native .pdf-native-heading{min-height:48px}
+ .app-shell .pdf-reader.pdf-reader-native .pdf-native-heading .icon-button,
+ .app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-tool-button,
+ .app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-color{width:44px;height:44px;min-width:44px;min-height:44px;flex-basis:44px}
+ .app-shell .pdf-reader.pdf-reader-native .pdf-reading-clock{min-height:44px}
+ .app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools{min-height:48px}
+ .app-shell .pdf-reader.pdf-reader-native .pdf-annotation-tools .pdf-apply-selection{width:auto;flex-basis:auto}
+}

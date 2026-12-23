@@ -1,0 +1,31 @@
+.app-shell.reader-app.clean-interface[data-reader-theme=paper][data-library-view]{
+ :is(.field,.flashcards-filters,.library-document-tools,.library-sort,.ep-prefs label,.ep-setup,.ed-filters,.ed-options)
+ :is(input:not([type=file],[type=color],[type=range],[type=checkbox],[type=radio],[type=hidden]),textarea,select){
+  font:450 var(--ui-body)/1.45 var(--ui-font);min-width:0;max-width:100%;min-height:var(--control);
+  color:var(--ink);background-color:var(--sheet);border:1px solid var(--field-rule);border-radius:var(--radius);
+  padding:9px 12px;box-shadow:none;
+  &:focus-visible{border-color:var(--accent-ink);outline:2px solid var(--accent-ink);outline-offset:2px}
+  &::placeholder{color:var(--soft);opacity:1}
+  &[aria-invalid=true]{border-color:var(--destructive)}
+  &:disabled{background:var(--canvas);color:var(--soft)}
+  @media(pointer:coarse){font-size:16px}
+ }
+ .flashcards-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+ .flashcards-filters label{display:grid;gap:6px;align-content:start}
+ .flashcards-filters label input{width:100%}
+ .nb-controls label,.flashcards-filters label{font-size:13px;font-weight:550;color:var(--soft);min-width:0}
+ .nb-controls select,.flashcards-filters select{font-weight:450;color:var(--ink);min-width:0;width:100%}
+ .library-toolbar .library-query{
+  display:flex;align-items:center;gap:var(--gap);width:min(25vw,320px);height:var(--control);padding:0 var(--space-3);
+  border:1px solid var(--field-rule);border-radius:var(--search-radius);background:var(--sheet);box-shadow:none;color:var(--soft)
+ }
+ .library-explorer .library-toolbar .library-query input[type=search]{
+  flex:1;min-width:0;min-height:0;height:100%;font:400 var(--ui-body)/1.4 var(--ui-font);
+  color:var(--ink);background:none;padding:0;box-shadow:none;border:none;border-radius:0;
+  &:focus-visible{outline:none}
+ }
+ :is(.library-toolbar .library-query,.ed-search-line,.subject-actions label):focus-within{
+  border-color:var(--accent-ink);outline:2px solid var(--accent-ink);outline-offset:2px
+ }
+ @media(any-pointer:coarse){.library-explorer .library-toolbar .library-query input[type=search]{font-size:16px}}
+}

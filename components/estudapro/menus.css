@@ -1,0 +1,44 @@
+.app-shell.reader-app.clean-interface[data-reader-theme=paper][data-library-view]{
+ .library-menu{position:relative;flex:none}
+ .library-menu>summary{
+  display:inline-flex;align-items:center;justify-content:center;list-style:none;cursor:pointer;
+  width:var(--control);height:var(--control);border-radius:50%;color:var(--soft);vertical-align:middle;
+  &::-webkit-details-marker{display:none}
+ }
+ .library-menu[open]>summary,.library-menu>summary:hover{color:var(--accent-ink);background:var(--tint)}
+ .library-menu-options{
+  position:absolute;right:0;top:calc(100% + 6px);z-index:40;width:244px;max-width:calc(100vw - 20px);
+  max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;
+  padding:var(--gap);border:1px solid var(--rule);border-radius:var(--menu-radius);
+  background:var(--sheet);color:var(--ink);box-shadow:var(--float-shadow);
+  >small{display:block;padding:6px 12px 10px;color:var(--soft);font:500 var(--ui-note)/1.4 var(--ui-font)}
+  >:is(button,a){
+   display:flex;align-items:center;justify-content:flex-start;gap:var(--space-3);width:100%;min-height:var(--control);
+   padding:9px 12px;text-align:left;white-space:normal;overflow-wrap:anywhere;background:none;border:0;box-shadow:none;
+   border-radius:10px;text-decoration:none;font:500 var(--ui-label)/1.4 var(--ui-font);color:var(--ink);
+   >svg.study-icon{color:var(--accent-ink);width:var(--icon-md);height:var(--icon-md);flex:none}
+   &:is(:hover,:focus-visible):not(:disabled){background:var(--hover-wash)}
+   &:focus-visible{outline-offset:-2px}
+   &:disabled{color:var(--soft);opacity:.65}
+   &.danger{color:var(--danger-text)}
+   &.danger>svg{color:inherit}
+   &.danger:hover{background:color-mix(in srgb,var(--danger-text) 9%,var(--sheet))}
+  }
+ }
+ .paper-tones{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding-bottom:6px;margin-bottom:5px;border-bottom:1px solid var(--rule);
+  button[data-folder-tone]{
+   width:100%;min-width:0;height:var(--control);min-height:var(--control);padding:0;display:grid;place-items:center;
+   background:transparent;border:0;border-radius:10px;box-shadow:none;
+   &::before{content:'';width:21px;height:21px;border-radius:50%;background:var(--tone)}
+   &:is(:hover,[aria-pressed=true])::before{outline:2px solid var(--tone);outline-offset:3px}
+  }
+ }
+}
+
+/* Reader and editorial menus share viewport constraints and elevation. */
+.app-shell.reader-app.clean-interface[data-reader-theme=paper] :is(.ed-context,.pdf-quick){
+ position:fixed;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;
+ background:var(--glass-fill);color:var(--ink);border:1px solid var(--rule);
+ border-radius:var(--menu-radius);box-shadow:var(--float-shadow);
+}
