@@ -79,6 +79,11 @@ function mount(
       return;
     }
     try {
+      const expectedOwner = req.headers['x-estudapro-owner'];
+      if (typeof expectedOwner === 'string' && expectedOwner !== encodeURIComponent('local-offline-device')) {
+        res.status(401).json({ error: 'Conta alterada. Reabra e sincronize com a conta correta.' });
+        return;
+      }
       const webReq = toWebRequest(req);
       const params: Record<string, string> = {};
       for (const [k, v] of Object.entries(req.params)) {

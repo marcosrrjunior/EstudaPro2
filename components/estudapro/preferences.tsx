@@ -43,6 +43,9 @@ export default function Preferences({dark,reduce,change,manage}:Props){
  <p>Quando ativado, o Tutor envia até 9.000 caracteres da página à IA após 6 segundos de leitura. No modo Silencioso, só ao abrir o Tutor.</p>
  {error&&<p role="alert">Não foi possível salvar neste navegador.</p>}
  </section>
+ <section><h2><FolderOpen/>Estudar offline</h2>
+ <p>Em um dispositivo pessoal, salve PDFs, grifos e cartões com uma senha local. Abra o modo offline para sincronizar ao reconectar.</p>
+ <a className="text-action" href="/offline.html">Preparar ou abrir cópia offline →</a></section>
  <LegacyCleanup key={userId} user={userId}/>
  </section>
 }

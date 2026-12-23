@@ -1,6 +1,6 @@
 # EstudaPro Android
 
-Versão Android híbrida do **EstudaPro — Gestão Inteligente de Estudos**, baseada no código-fonte original de `marcosrrjunior/privatemj` (commit `d2b81e6b009536c3ab448fea3b7c745c40487d59`).
+Versão Android híbrida do **EstudaPro — Gestão Inteligente de Estudos**, baseada no código-fonte original de `marcosrrjunior/privatemj` (**v185**, commit `44bc5fc`).
 
 Projetada com prioridade para o **Samsung Galaxy Tab S6 Lite (2022)** (10,4", 2000 × 1200, 4 GB RAM, S Pen, orientação horizontal).
 

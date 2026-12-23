@@ -1,0 +1,19 @@
+.reader-app .ep-prefs{max-width:780px;margin-inline:auto;color:var(--foreground);padding-bottom:32px}
+.ep-prefs>section{margin:var(--space-4) 0;padding:12px var(--panel-pad);border:1px solid var(--border);background:var(--card);border-radius:var(--panel-radius)}
+.ep-prefs>section>h2{display:flex;align-items:center;gap:10px;margin:0;padding:10px 0 14px;font-size:clamp(18px,2vw,var(--ui-section));font-weight:650;letter-spacing:-.025em}
+.ep-prefs h2 svg{width:var(--icon-lg);height:var(--icon-lg);color:var(--accent-ink)}
+.ep-prefs section:nth-of-type(2) h2 svg{color:var(--blue)}
+.ep-prefs section:nth-of-type(3) h2 svg{color:var(--violet)}
+.ep-prefs section:nth-of-type(4) h2 svg{color:var(--teal)}
+.reader-app .ep-prefs section :is(label,button){display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:var(--gap);width:100%;min-height:56px;padding:12px 0;background:none;box-shadow:none;border:0;border-top:1px solid var(--border);border-radius:0;font:inherit;font-size:15px;color:inherit;cursor:pointer;text-align:left}
+.ep-prefs button svg:last-child{margin-left:auto}
+.ep-prefs section button:hover{color:var(--accent-ink)}
+.ep-prefs section :is(p,small){display:block;font-size:var(--ui-note);line-height:1.5;color:var(--soft);margin:0 0 10px}
+.reader-app .ep-prefs label select{width:auto;max-width:100%;min-height:var(--control);border:1px solid var(--border);border-radius:12px;background:var(--background);color:inherit;padding:6px 12px;font-size:14px}
+.reader-app .ep-prefs label input[role=switch]{appearance:none;flex:none;width:44px;height:26px;min-height:0;padding:3px;border:0;border-radius:var(--panel-radius);background:#878f9c;cursor:pointer;margin:0}
+.ep-prefs input[role=switch]:before{content:'';display:block;background:white;width:20px;height:20px;border-radius:50%;box-shadow:0 1px 4px #0002}
+.reader-app .ep-prefs label input[role=switch]:checked{background:#08796e}
+.ep-prefs input[role=switch]:checked:before{transform:translateX(18px)}
+.ep-prefs .tc-test{background:none;padding:0;margin:0}
+.ep-prefs .tc-test svg{width:18px;height:18px}
+@media(max-width:540px){.ep-prefs label:has(input){display:grid!important;grid-template-columns:1fr auto}.reader-app .ep-prefs label select{width:100%}}

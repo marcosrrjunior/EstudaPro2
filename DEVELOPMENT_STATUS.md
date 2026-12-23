@@ -1,7 +1,7 @@
 # DEVELOPMENT_STATUS — EstudaPro Android
 
 > Última atualização: 23/12/2026
-> Repositório de referência importado: `https://github.com/marcosrrjunior/privatemj` (commit `d2b81e6b009536c3ab448fea3b7c745c40487d59`)
+> Repositório de referência importado: `https://github.com/marcosrrjunior/privatemj` (**v185**, commit `44bc5fc`, atualizado a partir de v184 `d2b81e6`)
 
 ## Resumo Executivo
 
@@ -74,6 +74,10 @@
   - Criados `server/sqlite-db.ts` (adaptador D1 compatível com `sql.js` executando as 15 migrations Drizzle), `server/local-bucket.ts` (armazenamento R2 local em disco com suporte a byte-range `206`), `server/local-env.ts`, `app/chatgpt-auth.ts` (perfil local explícito offline) e `server.ts` (Express montando as 13 rotas originais + Vite).
   - Adicionados 3 plugins Kotlin reais (`EstudaProStylusPlugin.kt`, `EstudaProFilesPlugin.kt`, `EstudaProLifecyclePlugin.kt`), atualizados `MainActivity.java`, `AndroidManifest.xml` (intent filters PDF e `.sdocx`), `android/build.gradle` e `android/app/build.gradle` (Kotlin 2.1.0 / Java 21).
   - Criados `src/services/android-bridge.ts` e `INSTALL.md` (passo a passo completo de 12 etapas para Android Studio e Galaxy Tab S6 Lite).
+- **23/12/2026 (Etapa 3 — Atualização para v185 `44bc5fc`):**
+  - Sincronizados os 10 arquivos alterados entre `d2b81e6` (v184) e `44bc5fc` (v185): `app/api/state/route.ts` (`?scope=identity`), `components/estudapro/preferences.tsx` (atalho **Estudar offline**), `public/ep-sw.js`, `public/offline.html`, `public/offline.css`, `public/offline.js`, `scripts/prepare-pdf-assets.mjs` (copiando `pdf.min.mjs`), `scripts/test-offline.mjs` e `scripts/test-runtime.mjs`.
+  - Aplicada a proteção `x-estudapro-owner` em `server.ts` para bloquear replay offline entre contas diferentes (HTTP 401).
+  - Executado `node scripts/test-offline.mjs` com sucesso (`encrypted vault, wrong key, account mismatch, disconnect, queue, conflict, repeat sync`).
 
 ## Próximas Etapas Críticas
 

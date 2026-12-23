@@ -1,0 +1,13 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EstudaPro · Offline</title><link rel="stylesheet" href="/offline.css"><link rel="icon" href="/favicon.svg">
+<header><img src="/favicon.svg" width="32" alt=""><strong>EstudaPro</strong><span>Offline</span><a href="/" id="home">Voltar ao site</a></header>
+<main>
+<section id="gate" hidden><h1 id="title">Preparar este computador</h1>
+<p id="hint">Use uma senha local exclusiva. Ela protege os dados neste perfil do navegador, mesmo após sair da conta. Sem ela não é possível recuperar alterações não enviadas.</p>
+<form><input type="password" minlength="10" required placeholder="Senha local · 10 caracteres ou mais" aria-label="Senha local" autocomplete="off"><button class="primary">Continuar</button></form></section>
+<p id="status" role="status">Preparando acesso…</p>
+<div id="desk" hidden>
+<nav><button id="lib">PDFs</button><button id="notes">Grifos</button><button id="cards">Flashcards</button><button id="sync" class="primary">Sincronizar</button><button id="lock">Bloquear</button></nav>
+<section id="panel"></section>
+<details><summary>Armazenamento neste computador</summary><p>As cópias são locais. Não limpe os dados do navegador antes de sincronizar.</p><button id="clear">Remover cópia local</button></details>
+</div></main><script type="module" src="/offline.js"></script></html>
