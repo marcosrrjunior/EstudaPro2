@@ -1,0 +1,16 @@
+{
+	"appId": "io.estudapro.app",
+	"appName": "EstudaPro",
+	"webDir": "dist",
+	"backgroundColor": "#f7f9fc",
+	"android": {
+		"path": "android",
+		"allowMixedContent": false,
+		"captureInput": true,
+		"webContentsDebuggingEnabled": false
+	},
+	"server": {
+		"androidScheme": "https",
+		"cleartext": false
+	}
+}
